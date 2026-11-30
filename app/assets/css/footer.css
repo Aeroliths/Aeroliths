@@ -9,12 +9,8 @@
   position: relative;
 }
 
-.footer-glow {
-  display: none;
-}
-
 .footer-container {
-  max-width: 1040px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: var(--spacing-3xl) var(--spacing-xl) var(--spacing-lg);
 }
@@ -58,25 +54,30 @@
 }
 
 /* =========================================
-   COUNTERS
+   COUNTERS (architectural ledger row)
    ========================================= */
 .footer-counters {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-lg);
+  align-items: stretch;
   margin-top: var(--spacing-xs);
+  border-top: 1px solid var(--color-border-lighter);
+  padding-top: var(--spacing-md);
 }
 
 .footer-counter {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  position: relative;
-  padding: 0.55rem 0.9rem;
-  border-radius: var(--radius-md);
-  background: var(--bg-glass-lighter);
-  border: 1px solid var(--color-border-lighter);
-  min-width: 92px;
+  padding-right: var(--spacing-lg);
+  margin-right: var(--spacing-lg);
+  border-right: 1px solid var(--color-border-lighter);
+}
+
+.footer-counter:last-child {
+  border-right: none;
+  padding-right: 0;
+  margin-right: 0;
 }
 
 .footer-counter-value {
@@ -90,30 +91,9 @@
 }
 
 .footer-counter-label {
-  font-size: 0.68rem;
+  font-size: var(--font-xs);
   color: var(--color-text-subtle);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-top: 2px;
-}
-
-.footer-counter--dev {
-  opacity: 0.55;
-}
-
-.footer-counter-badge {
-  position: absolute;
-  top: -8px;
-  right: 8px;
-  font-size: 9px;
-  font-weight: var(--font-bold);
-  color: var(--color-brand-primary-light);
-  background: var(--color-bg-primary);
-  border: 1px solid var(--color-border-brand-light);
-  padding: 1px 6px;
-  border-radius: var(--radius-full);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  margin-top: 3px;
 }
 
 /* =========================================
@@ -134,8 +114,6 @@
   font-family: var(--font-display);
   font-size: var(--font-xs);
   font-weight: var(--font-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--color-text-primary);
   margin-bottom: var(--spacing-xxs);
 }
@@ -190,14 +168,15 @@
 
   .footer-content {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--spacing-2xl);
     padding-bottom: var(--spacing-xl);
-    text-align: center;
+    text-align: left;
   }
 
   .footer-info {
-    align-items: center;
+    align-items: flex-start;
+    width: 100%;
   }
 
   .footer-desc {
@@ -205,35 +184,37 @@
   }
 
   .footer-counters {
-    justify-content: center;
-  }
-
-  .footer-counter {
-    align-items: center;
+    width: 100%;
   }
 
   .footer-groups {
     gap: var(--spacing-3xl);
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
   }
 
   .footer-group {
-    align-items: center;
+    align-items: flex-start;
   }
 
   .footer-bottom {
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--spacing-xs);
-    text-align: center;
+    text-align: left;
   }
 }
 
 @media (max-width: 480px) {
   .footer-counters {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--spacing-sm);
     width: 100%;
+  }
+
+  .footer-counter {
+    padding-right: var(--spacing-sm);
+    margin-right: 0;
   }
 }

@@ -38,20 +38,20 @@ async function selectLocale(code: string) {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  background: var(--bg-glass-light);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-md);
-  padding: 3px;
+  padding: 2px;
 }
 
 .language-switcher-option {
   padding: 0.3rem 0.55rem;
-  border-radius: calc(var(--radius-md) - 3px);
+  border-radius: var(--radius-xs);
   font-size: var(--font-xs);
   font-weight: var(--font-semibold);
   letter-spacing: 0.04em;
   color: var(--color-text-muted);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
   background: none;
   border: none;
   cursor: pointer;

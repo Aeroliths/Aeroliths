@@ -3,7 +3,7 @@
    ========================================= */
 
 .verify-email-page {
-  min-height: 100vh;
+  min-height: calc(100vh - 140px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,32 +16,27 @@
 }
 
 .verify-email-card {
-  background: var(--bg-glass-card);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-3xl);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
   padding: var(--spacing-2xl);
-  box-shadow: var(--shadow-2xl), var(--shadow-inset-highlight);
+  box-shadow: var(--shadow-md);
   text-align: center;
 }
 
 .verify-email-card h1 {
-  font-size: var(--font-5xl);
+  font-size: 1.65rem;
   font-weight: 700;
   color: var(--color-text-primary);
-  margin: 0 0 var(--spacing-lg) 0;
+  margin: 0 0 var(--spacing-md) 0;
 }
 
 .verify-email-card.success h1 {
   color: var(--color-success);
-  background: none;
-  -webkit-text-fill-color: var(--color-success);
 }
 
 .verify-email-card.error h1 {
   color: var(--color-error);
-  background: none;
-  -webkit-text-fill-color: var(--color-error);
 }
 
 .verify-email-card p {
@@ -53,19 +48,18 @@
 
 .verify-email-card .verify-link {
   display: inline-block;
-  padding: var(--spacing-md) var(--spacing-xl);
-  background: var(--gradient-brand);
-  border-radius: var(--radius-lg);
-  color: var(--color-text-primary);
+  padding: var(--spacing-sm) var(--spacing-xl);
+  background: var(--color-brand-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-bg-base);
   text-decoration: none;
   font-weight: var(--font-semibold);
-  font-size: var(--font-lg);
+  font-size: var(--font-base);
   transition: var(--transition-all);
 }
 
 .verify-email-card .verify-link:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
+  background: var(--color-brand-primary-light);
 }
 
 .loading-spinner {

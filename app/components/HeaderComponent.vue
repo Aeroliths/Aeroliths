@@ -55,7 +55,6 @@
                 <span>{{ user?.username }}</span>
               </NuxtLinkLocale>
               <button @click="handleLogout" class="logout-btn" type="button">
-                <Papicon name="logout" :size="15" />
                 <span>{{ $t('nav.logout') }}</span>
               </button>
             </div>
@@ -63,7 +62,6 @@
 
           <template v-else>
             <NuxtLinkLocale to="/login" class="nav-auth-link" @click="mobileMenuOpen = false">
-              <Papicon name="login" :size="15" />
               <span>{{ $t('nav.login') }}</span>
             </NuxtLinkLocale>
             <NuxtLinkLocale to="/register" class="nav-register-btn" @click="mobileMenuOpen = false">

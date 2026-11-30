@@ -571,7 +571,7 @@ const activityChartMax = computed(() =>
 
 // Activity chart geometry: a smoothed line + gradient area. The viewBox
 // width is measured from the live SVG element so its coordinate space has
-// the same aspect ratio as the rendered box — otherwise `preserveAspectRatio
+// the same aspect ratio as the rendered box - otherwise `preserveAspectRatio
 //="none"` stretches text and circles non-uniformly (they render squashed).
 const chartSvgRef = ref<SVGSVGElement | null>(null)
 const chartSvgWidth = ref(0)

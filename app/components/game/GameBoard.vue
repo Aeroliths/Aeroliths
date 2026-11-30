@@ -419,26 +419,26 @@ watch(
   align-items: center;
   flex-shrink: 0;
   gap: 0.5rem;
-  padding: 0.5rem 0.9rem;
-  border-radius: 999px;
-  background: var(--bg-glass-light);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .score.active {
   border-color: var(--color-brand-primary);
-  box-shadow: 0 0 0 2px rgba(114, 188, 224, 0.25);
+  box-shadow: var(--shadow-focus);
 }
 
 .player-dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
 }
 
-.dot-a { background: var(--owner-a, #3b82f6); }
-.dot-b { background: var(--owner-b, #ef4444); }
+.dot-a { background: var(--owner-a); }
+.dot-b { background: var(--owner-b); }
 
 .player-label {
   font-size: var(--font-sm);
@@ -448,6 +448,7 @@ watch(
 .score-value {
   font-size: var(--font-xl);
   font-weight: var(--font-bold);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
   min-width: 1.2ch;
   text-align: center;
@@ -474,7 +475,7 @@ watch(
 .result {
   font-size: var(--font-xl);
   font-weight: var(--font-bold);
-  color: var(--color-primary, #6366f1);
+  color: var(--color-brand-primary);
 }
 
 /* ---- Grid ---- */
@@ -507,7 +508,7 @@ watch(
 
 /* The Lithos fills the cell but is taken out of flow, so its image size can
    never feed back into the cell/row height. This keeps every cell an exact
-   square (from aspect-ratio) whether or not it holds a stone — the board
+   square (from aspect-ratio) whether or not it holds a stone - the board
    stays the same size before and after a Lithos is placed. */
 .cell > * {
   position: absolute;
@@ -563,8 +564,8 @@ watch(
   pointer-events: none;
   animation: badge-fade 0.7s ease forwards;
 }
-.elem-badge.pos { color: #22c55e; }
-.elem-badge.neg { color: #ef4444; }
+.elem-badge.pos { color: var(--color-success-light); }
+.elem-badge.neg { color: var(--color-error-light); }
 .elem-badge.edge-up { top: 2px; left: 50%; transform: translateX(-50%); }
 .elem-badge.edge-down { bottom: 2px; left: 50%; transform: translateX(-50%); }
 .elem-badge.edge-left { left: 2px; top: 50%; transform: translateY(-50%); }
@@ -582,9 +583,9 @@ watch(
   top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: var(--font-2xl, 1.6rem);
+  font-size: var(--font-2xl);
   font-weight: var(--font-bold);
-  color: var(--color-primary, #6366f1);
+  color: var(--color-brand-primary-light);
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   pointer-events: none;
   z-index: 2;
@@ -593,18 +594,18 @@ watch(
 .cap-label-enter-from, .cap-label-leave-to { opacity: 0; transform: translate(-50%, -30%); }
 
 .final-move {
-  color: var(--owner-b, #ef4444);
+  color: var(--owner-b);
   font-weight: var(--font-semibold);
   margin-left: 0.5rem;
 }
 
 .turn-timer { margin-left: 0.5rem; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
-.turn-timer.low { color: var(--owner-b, #ef4444); font-weight: var(--font-bold); }
+.turn-timer.low { color: var(--owner-b); font-weight: var(--font-bold); }
 
-.sd-round { display: block; font-size: var(--font-sm); color: var(--owner-b, #ef4444); font-weight: var(--font-semibold); }
+.sd-round { display: block; font-size: var(--font-sm); color: var(--owner-b); font-weight: var(--font-semibold); }
 
-.owner-A { border-color: var(--owner-a, #3b82f6); }
-.owner-B { border-color: var(--owner-b, #ef4444); }
+.owner-A { border-color: var(--owner-a); }
+.owner-B { border-color: var(--owner-b); }
 
 /* ---- Open hands: opponent's hand, face-up and read-only ---- */
 .open-hand { width: 100%; max-width: 520px; }
@@ -629,8 +630,8 @@ watch(
   background: var(--bg-glass-medium);
   pointer-events: none;
 }
-.open-card.owner-A { border-color: var(--owner-a, #3b82f6); }
-.open-card.owner-B { border-color: var(--owner-b, #ef4444); }
+.open-card.owner-A { border-color: var(--owner-a); }
+.open-card.owner-B { border-color: var(--owner-b); }
 
 /* Capture: the Lithos flips over to its new owner with a glow. */
 .cell.capturing {
@@ -684,11 +685,11 @@ watch(
 }
 
 .hand-card:active { cursor: grabbing; }
-.hand-card:hover { transform: translateY(-3px); }
-.hand-card.selected { border-color: var(--color-primary, #6366f1); transform: translateY(-3px); }
-.hand-card.owner-A { border-color: var(--owner-a, #3b82f6); }
-.hand-card.owner-B { border-color: var(--owner-b, #ef4444); }
-.hand-card.selected { box-shadow: 0 0 0 2px rgba(114, 188, 224, 0.35); }
+.hand-card:hover { transform: translateY(-2px); }
+.hand-card.selected { border-color: var(--color-brand-primary); transform: translateY(-2px); }
+.hand-card.owner-A { border-color: var(--owner-a); }
+.hand-card.owner-B { border-color: var(--owner-b); }
+.hand-card.selected { box-shadow: var(--shadow-focus); }
 
 /* The picked-up card is dimmed in place while its clone follows the cursor. */
 .hand-card.dragging { opacity: 0.35; transform: none; }
@@ -715,14 +716,14 @@ watch(
   width: 86px;
   height: 86px;
   border-radius: var(--radius-lg);
-  border: 2px solid var(--color-primary, #6366f1);
-  background: var(--bg-glass-medium);
+  border: 2px solid var(--color-brand-primary);
+  background: var(--color-bg-secondary);
   box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
   animation: lithos-pickup 0.16s ease-out;
 }
 
-.ghost-card.owner-A { border-color: var(--owner-a, #3b82f6); }
-.ghost-card.owner-B { border-color: var(--owner-b, #ef4444); }
+.ghost-card.owner-A { border-color: var(--owner-a); }
+.ghost-card.owner-B { border-color: var(--owner-b); }
 
 @keyframes lithos-pickup {
   0% { transform: scale(0.7) rotate(-6deg); opacity: 0.4; }

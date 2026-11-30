@@ -16,13 +16,15 @@
 
   /* =========================================
      BRAND COLORS
-     Bleu ardoise minéral & ocre doux (sans néon)
+     Bleu ardoise minéral & laiton gravé (70/20/10)
      ========================================= */
   --color-brand-primary: #6b96ad;
   --color-brand-primary-light: #88afc4;
   --color-brand-primary-dark: #51768b;
-  --color-accent-gold: #c29b5b;
+  --color-brand-subtle: rgba(107, 150, 173, 0.12);
+  --color-accent-gold: #c49a56;
   --color-accent-gold-dark: #9c7a42;
+  --color-gold-subtle: rgba(196, 154, 86, 0.14);
 
   /* Shared primary alias */
   --color-primary: var(--color-brand-primary);
@@ -32,62 +34,62 @@
   --owner-b: #c75d5d;
 
   /* =========================================
-     ACCENT SURFACES (matte, no neon gradients)
+     ACCENT SURFACES (matte, solid)
      ========================================= */
   --gradient-brand: #51768b;
-  --gradient-heading: #f0eee8;
+  --gradient-heading: #edebe4;
   --gradient-primary: #6b96ad;
   --gradient-primary-hover: #7ca4ba;
-  --gradient-surface: #1b1e24;
+  --gradient-surface: #171a20;
 
   /* =========================================
      BACKGROUND COLORS
-     Basalte & ardoise mate
+     Basalte & ardoise mate (70% neutres solides)
      ========================================= */
-  --color-bg-base: #14161a;
-  --color-bg-primary: #1b1e24;
-  --color-bg-secondary: #22262e;
-  --color-bg-dark: #0f1115;
-  --color-bg-darker: #16191f;
+  --color-bg-base: #111317;
+  --color-bg-primary: #171a20;
+  --color-bg-secondary: #1e222b;
+  --color-bg-dark: #0c0e12;
+  --color-bg-darker: #13161b;
 
-  /* Subtle stone surface layers */
-  --bg-glass-light: rgba(255, 255, 255, 0.03);
-  --bg-glass-lighter: rgba(255, 255, 255, 0.018);
-  --bg-glass-medium: rgba(255, 255, 255, 0.06);
-  --bg-glass-card: #1b1e24;
-  --bg-glass-dark: #14161a;
+  /* Solid matte surface aliases (zero glassmorphism haze) */
+  --bg-glass-light: #1b1f27;
+  --bg-glass-lighter: #14171d;
+  --bg-glass-medium: #222732;
+  --bg-glass-card: #171a20;
+  --bg-glass-dark: #111317;
 
   /* Overlay */
-  --overlay-base: rgba(15, 17, 21, 0.92);
+  --overlay-base: rgba(12, 14, 18, 0.92);
   --overlay-radial: none;
 
   /* =========================================
      TEXT COLORS
-     Calcaire naturel & gris ardoise
+     Calcaire chaud & gris ardoise (20% contraste net)
      ========================================= */
-  --color-text-primary: #eeece6;
-  --color-text-secondary: #d5d3cd;
-  --color-text-muted: #989ba3;
-  --color-text-subtle: #737780;
-  --color-text-placeholder: #5a5e68;
-  --color-text-inverted: #14161a;
+  --color-text-primary: #edebe4;
+  --color-text-secondary: #b8b5ad;
+  --color-text-muted: #8f939c;
+  --color-text-subtle: #6d727c;
+  --color-text-placeholder: #555963;
+  --color-text-inverted: #111317;
   --color-text-inverted-secondary: #2c303a;
-  --color-text-highlight: #d8d6d0;
-  --color-text-highlight-alt: #c5c3bd;
-  --color-text-highlight-subtle: #b0aea8;
-  --color-text-muted-alt: #8a8d96;
+  --color-text-highlight: #d5d2ca;
+  --color-text-highlight-alt: #c5c2ba;
+  --color-text-highlight-subtle: #b0ada5;
+  --color-text-muted-alt: #838790;
 
   /* =========================================
      BORDER COLORS
      ========================================= */
-  --color-border-lighter: rgba(255, 255, 255, 0.07);
-  --color-border-light: rgba(255, 255, 255, 0.12);
-  --color-border-subtle: rgba(255, 255, 255, 0.2);
-  --color-border-brand-light: rgba(107, 150, 173, 0.26);
-  --color-border-brand: rgba(107, 150, 173, 0.44);
-  --color-border-brand-medium: rgba(107, 150, 173, 0.56);
-  --color-border-brand-dark: rgba(107, 150, 173, 0.68);
-  --color-border-brand-darker: rgba(107, 150, 173, 0.85);
+  --color-border-lighter: rgba(255, 255, 255, 0.08);
+  --color-border-light: rgba(255, 255, 255, 0.13);
+  --color-border-subtle: rgba(255, 255, 255, 0.22);
+  --color-border-brand-light: rgba(107, 150, 173, 0.28);
+  --color-border-brand: rgba(107, 150, 173, 0.48);
+  --color-border-brand-medium: rgba(107, 150, 173, 0.58);
+  --color-border-brand-dark: rgba(107, 150, 173, 0.72);
+  --color-border-brand-darker: rgba(107, 150, 173, 0.88);
   --color-border-dashed: rgba(107, 150, 173, 0.45);
   --color-border-inverted: #ddd;
   --color-border-inverted-light: #eee;
@@ -155,6 +157,12 @@
   --color-admin-info-dark: #88afc4;
 
   /* =========================================
+     LAYOUT CONTAINERS
+     ========================================= */
+  --container-max: 1140px;
+  --container-narrow: 860px;
+
+  /* =========================================
      SPACING SCALE
      ========================================= */
   --spacing-xxs: 0.25rem;   /* 4px */
@@ -168,41 +176,41 @@
   --spacing-4xl: 4rem;      /* 64px */
 
   /* =========================================
-     BORDER RADIUS
+     BORDER RADIUS (taut architectural geometry)
      ========================================= */
   --radius-xs: 0.25rem;     /* 4px */
-  --radius-sm: 0.375rem;    /* 6px */
-  --radius-md: 0.5rem;      /* 8px */
-  --radius-lg: 0.75rem;     /* 12px */
-  --radius-xl: 1rem;        /* 16px */
-  --radius-2xl: 1.25rem;    /* 20px */
-  --radius-3xl: 1.5rem;     /* 24px */
+  --radius-sm: 0.3125rem;   /* 5px */
+  --radius-md: 0.375rem;    /* 6px */
+  --radius-lg: 0.5rem;      /* 8px */
+  --radius-xl: 0.625rem;    /* 10px */
+  --radius-2xl: 0.75rem;    /* 12px */
+  --radius-3xl: 0.875rem;   /* 14px */
   --radius-full: 9999px;
 
   /* =========================================
-     SHADOWS (neutral dark only, zero colored neon glow)
+     SHADOWS (floating overlays only, zero hover bounce)
      ========================================= */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.34);
-  --shadow-xl: 0 14px 36px rgba(0, 0, 0, 0.4);
-  --shadow-2xl: 0 20px 52px rgba(0, 0, 0, 0.48);
-  --shadow-focus: 0 0 0 2px rgba(107, 150, 173, 0.32);
-  --shadow-focus-brand: 0 0 0 2px rgba(107, 150, 173, 0.38);
-  --shadow-text: 0 1px 4px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 3px 10px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.34);
+  --shadow-xl: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --shadow-2xl: 0 18px 44px rgba(0, 0, 0, 0.52);
+  --shadow-focus: 0 0 0 2px rgba(107, 150, 173, 0.35);
+  --shadow-focus-brand: 0 0 0 2px rgba(107, 150, 173, 0.42);
+  --shadow-text: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-text-lg: none;
-  --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.32);
-  --shadow-hover-brand: 0 6px 18px rgba(0, 0, 0, 0.32);
-  --shadow-active: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-hover: none;
+  --shadow-hover-brand: none;
+  --shadow-active: 0 1px 2px rgba(0, 0, 0, 0.28);
   --shadow-inset-highlight: none;
 
   /* =========================================
-     TRANSITIONS
+     TRANSITIONS (purposeful, never `all`)
      ========================================= */
-  --transition-fast: 0.15s ease;
-  --transition-normal: 0.22s ease;
-  --transition-slow: 0.4s ease;
-  --transition-all: all 0.2s ease;
+  --transition-fast: 0.14s cubic-bezier(0.2, 0, 0, 1);
+  --transition-normal: 0.2s cubic-bezier(0.2, 0, 0, 1);
+  --transition-slow: 0.32s cubic-bezier(0.2, 0, 0, 1);
+  --transition-all: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
 
   /* =========================================
      TYPOGRAPHY SCALE

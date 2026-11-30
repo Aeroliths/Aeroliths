@@ -4,21 +4,14 @@
     <div v-if="error" class="error-message">{{ error }}</div>
 
     <div v-if="!loading && chests.length === 0" class="no-chests">
-      <span class="no-chests-icon" aria-hidden="true">
-        <Papicon name="archive" :size="28" />
-      </span>
       <p>{{ $t('play.chests.empty') }}</p>
     </div>
 
     <div v-if="chests.length > 0" class="chest-grid">
       <div v-for="chest in chests" :key="chest.chestTypeId" class="chest-card">
-        <span class="chest-icon" aria-hidden="true">
-          <Papicon name="archive" :size="24" />
-        </span>
         <span class="chest-name">{{ chest.name }}</span>
         <span class="chest-count">{{ $t('play.chests.held', { count: chest.quantity }) }}</span>
         <button class="open-chest" :disabled="opening" @click="open(chest)">
-          <Papicon name="sparkles" :size="15" />
           <span>{{ $t('play.chests.open') }}</span>
         </button>
       </div>
@@ -33,7 +26,6 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import Papicon from '~/components/Papicon.vue'
 
 interface HeldChest {
   chestTypeId: string
@@ -89,30 +81,15 @@ onMounted(load)
   flex-direction: column;
   align-items: flex-start;
   gap: 0.4rem;
-  padding: 1.15rem 1.2rem;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border-lighter);
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
   background: var(--color-bg-primary);
-  box-shadow: var(--shadow-inset-highlight);
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
 .chest-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(224, 179, 110, 0.35);
-}
-
-.chest-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radius-lg);
-  background: rgba(224, 179, 110, 0.14);
-  border: 1px solid rgba(224, 179, 110, 0.28);
-  color: var(--color-accent-gold);
-  margin-bottom: 0.25rem;
+  border-color: var(--color-accent-gold);
 }
 
 .chest-name {
@@ -125,6 +102,7 @@ onMounted(load)
 .chest-count,
 .empty {
   font-size: var(--font-sm);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
 
@@ -133,25 +111,14 @@ onMounted(load)
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  padding: 2.75rem 1.5rem;
-  border-radius: var(--radius-xl);
+  gap: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-light);
-  background: var(--bg-glass-lighter);
+  background: var(--color-bg-primary);
   color: var(--color-text-muted);
   font-size: var(--font-sm);
   text-align: center;
-}
-
-.no-chests-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-xl);
-  background: rgba(224, 179, 110, 0.1);
-  color: var(--color-accent-gold);
 }
 
 .open-chest {
@@ -164,7 +131,7 @@ onMounted(load)
   padding: 0.55rem 1rem;
   border-radius: var(--radius-md);
   border: none;
-  background: var(--gradient-primary);
+  background: var(--color-brand-primary);
   color: var(--color-bg-base);
   font-size: var(--font-sm);
   font-weight: var(--font-semibold);
@@ -173,8 +140,7 @@ onMounted(load)
 }
 
 .open-chest:hover:not(:disabled) {
-  background: var(--gradient-primary-hover);
-  box-shadow: var(--shadow-hover-brand);
+  background: var(--color-brand-primary-light);
 }
 
 .open-chest:disabled {

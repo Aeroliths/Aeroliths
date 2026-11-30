@@ -103,7 +103,7 @@ useSeoMeta({
 
 <style scoped>
 .username-page {
-  min-height: 100vh;
+  min-height: calc(100vh - 140px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -112,34 +112,33 @@ useSeoMeta({
 
 .username-container {
   width: 100%;
-  max-width: 450px;
+  max-width: 440px;
 }
 
 .username-card {
-  background: var(--bg-glass-card);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-3xl);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
   padding: var(--spacing-2xl);
-  box-shadow: var(--shadow-2xl), var(--shadow-inset-highlight);
+  box-shadow: var(--shadow-md);
 }
 
 .username-header {
-  text-align: center;
+  text-align: left;
   margin-bottom: var(--spacing-xl);
 }
 
 .username-header h1 {
-  font-size: var(--font-4xl);
+  font-size: 1.65rem;
   font-weight: 700;
   color: var(--color-text-primary);
-  margin: 0 0 var(--spacing-xs) 0;
+  margin: 0 0 var(--spacing-xxs) 0;
 }
 
 .username-header p {
   color: var(--color-text-muted);
   margin: 0;
-  font-size: var(--font-md);
+  font-size: var(--font-sm);
 }
 
 .username-form {
@@ -194,9 +193,9 @@ useSeoMeta({
 
 .username-button {
   padding: 0.85rem var(--spacing-md);
-  background: var(--gradient-primary);
+  background: var(--color-brand-primary);
   border: none;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   color: var(--color-bg-base);
   font-size: var(--font-base);
   font-weight: var(--font-semibold);
@@ -205,9 +204,7 @@ useSeoMeta({
 }
 
 .username-button:hover:not(:disabled) {
-  background: var(--gradient-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover-brand);
+  background: var(--color-brand-primary-light);
 }
 
 .username-button:disabled {

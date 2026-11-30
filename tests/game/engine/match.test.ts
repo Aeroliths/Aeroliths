@@ -227,7 +227,7 @@ describe('placeStoneWithEvents', () => {
   })
 })
 
-describe('createMatch — rule options', () => {
+describe('createMatch - rule options', () => {
   it('threads handRule, openHands and suddenDeath into state', () => {
     const m = createMatch({
       size: 3,

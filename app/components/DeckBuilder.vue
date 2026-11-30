@@ -209,11 +209,10 @@ onMounted(fetchAll)
 
 /* ---- Panels ---- */
 .panel {
-  background: var(--bg-glass-lighter);
-  border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-2xl);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
   padding: 1.35rem;
-  box-shadow: var(--shadow-inset-highlight);
 }
 
 .panel-header {
@@ -234,11 +233,11 @@ onMounted(fetchAll)
 .count {
   font-size: var(--font-xs);
   font-weight: var(--font-semibold);
-  color: var(--color-brand-primary-light);
-  background: rgba(114, 188, 224, 0.12);
-  border: 1px solid var(--color-border-brand-light);
-  padding: 0.25rem 0.7rem;
-  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-lighter);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -261,19 +260,18 @@ onMounted(fetchAll)
 }
 
 .litho-card {
-  background: var(--color-bg-primary);
+  background: var(--color-bg-darker);
   border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   padding: 0.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
 .litho-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-subtle);
 }
 
 .litho-visual {

@@ -4,28 +4,36 @@
 
     <section class="home-about">
       <div class="home-about__inner">
-        <img
-          src="/placeholder-background.jpg"
-          alt="Aeroliths gameplay preview showing the tactical board with elemental Lithos"
-          class="home-about__image"
-          width="1200"
-          height="630"
-          loading="lazy"
-        />
-
-        <div class="home-about__content">
+        <div class="home-about__prose">
           <h2>{{ $t('home.about.title') }}</h2>
           <p>{{ $t('home.about.p1') }}</p>
           <p>{{ $t('home.about.p2') }}</p>
+        </div>
 
+        <div class="home-about__specs">
           <h2>{{ $t('home.about.featuresTitle') }}</h2>
-          <ul class="home-about__features">
-            <li><strong>{{ $t('home.about.features.free.title') }}</strong> - {{ $t('home.about.features.free.desc') }}</li>
-            <li><strong>{{ $t('home.about.features.strategy.title') }}</strong> - {{ $t('home.about.features.strategy.desc') }}</li>
-            <li><strong>{{ $t('home.about.features.deckBuilding.title') }}</strong> - {{ $t('home.about.features.deckBuilding.desc') }}</li>
-            <li><strong>{{ $t('home.about.features.online.title') }}</strong> - {{ $t('home.about.features.online.desc') }}</li>
-            <li><strong>{{ $t('home.about.features.browser.title') }}</strong> - {{ $t('home.about.features.browser.desc') }}</li>
-          </ul>
+          <dl class="home-about__list">
+            <div class="home-about__row">
+              <dt>{{ $t('home.about.features.free.title') }}</dt>
+              <dd>{{ $t('home.about.features.free.desc') }}</dd>
+            </div>
+            <div class="home-about__row">
+              <dt>{{ $t('home.about.features.strategy.title') }}</dt>
+              <dd>{{ $t('home.about.features.strategy.desc') }}</dd>
+            </div>
+            <div class="home-about__row">
+              <dt>{{ $t('home.about.features.deckBuilding.title') }}</dt>
+              <dd>{{ $t('home.about.features.deckBuilding.desc') }}</dd>
+            </div>
+            <div class="home-about__row">
+              <dt>{{ $t('home.about.features.online.title') }}</dt>
+              <dd>{{ $t('home.about.features.online.desc') }}</dd>
+            </div>
+            <div class="home-about__row">
+              <dt>{{ $t('home.about.features.browser.title') }}</dt>
+              <dd>{{ $t('home.about.features.browser.desc') }}</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
@@ -84,62 +92,77 @@ useHead({
 
 <style scoped>
 .home-about {
-  padding: var(--spacing-3xl) var(--spacing-xl);
-  max-width: 1100px;
+  padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-3xl);
+  max-width: var(--container-max);
   margin: 0 auto;
 }
 
 .home-about__inner {
   display: grid;
-  gap: var(--spacing-2xl);
-  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-3xl);
+  align-items: start;
 }
 
-@media (min-width: 768px) {
-  .home-about__inner {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.home-about__image {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border-light);
-  box-shadow: var(--shadow-xl);
-}
-
-.home-about__content h2 {
-  font-size: var(--font-2xl);
+.home-about__prose h2,
+.home-about__specs h2 {
+  font-size: var(--font-xl);
+  font-weight: var(--font-semibold);
   color: var(--color-text-primary);
-  margin: 0 0 var(--spacing-md) 0;
+  margin: 0 0 var(--spacing-md);
 }
 
-.home-about__content h2:not(:first-child) {
-  margin-top: var(--spacing-xl);
-}
-
-.home-about__content p {
+.home-about__prose p {
   color: var(--color-text-secondary);
+  font-size: var(--font-base);
   line-height: var(--line-height-relaxed);
-  margin: 0 0 var(--spacing-md) 0;
+  margin: 0 0 var(--spacing-md);
 }
 
-.home-about__features {
-  list-style: none;
-  padding: 0;
+.home-about__prose p:last-child {
+  margin-bottom: 0;
+}
+
+.home-about__list {
   margin: 0;
+  border-top: 1px solid var(--color-border-light);
 }
 
-.home-about__features li {
-  color: var(--color-text-secondary);
-  padding: var(--spacing-xs) 0;
-  line-height: var(--line-height-relaxed);
+.home-about__row {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.42fr) 1fr;
+  gap: var(--spacing-md);
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border-lighter);
+  align-items: baseline;
 }
 
-.home-about__features li::before {
-  content: "→ ";
-  color: var(--color-brand-primary);
-  font-weight: var(--font-bold);
+.home-about__row dt {
+  font-size: var(--font-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+}
+
+.home-about__row dd {
+  margin: 0;
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-normal);
+}
+
+@media (max-width: 768px) {
+  .home-about {
+    padding: var(--spacing-md) var(--spacing-md) var(--spacing-2xl);
+  }
+
+  .home-about__inner {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+
+  .home-about__row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
 }
 </style>

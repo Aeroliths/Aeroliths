@@ -627,7 +627,7 @@ onMounted(async () => {
 }
 
 .picker-search-input:focus {
-  border-color: rgba(102,126,234,0.6);
+  border-color: var(--color-border-brand);
 }
 
 /* ---- Picker grid ---- */
@@ -638,9 +638,9 @@ onMounted(async () => {
   max-height: 220px;
   overflow-y: auto;
   padding: 0.5rem;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 10px;
+  background: var(--color-bg-darker);
+  border: 1px solid var(--color-border-lighter);
+  border-radius: var(--radius-lg);
   margin-bottom: 0.75rem;
 }
 
@@ -650,30 +650,30 @@ onMounted(async () => {
   align-items: center;
   gap: 0.2rem;
   padding: 0.5rem 0.35rem;
-  border: 2px solid rgba(255,255,255,0.08);
-  border-radius: 10px;
+  border: 1.5px solid var(--color-border-lighter);
+  border-radius: var(--radius-lg);
   cursor: pointer;
-  transition: all 0.15s;
-  background: rgba(255,255,255,0.04);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  background: var(--color-bg-primary);
 }
 
 .picker-card:hover {
-  border-color: rgba(102,126,234,0.5);
-  background: rgba(102,126,234,0.08);
+  border-color: var(--color-border-brand);
+  background: var(--color-bg-secondary);
 }
 
 .picker-card.selected {
-  border-color: #667eea;
-  background: rgba(102,126,234,0.18);
-  box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-subtle);
+  box-shadow: var(--shadow-focus);
 }
 
-.picker-card.rarity-rare       { border-color: rgba(59,130,246,0.35); }
-.picker-card.rarity-epic       { border-color: rgba(139,92,246,0.35); }
-.picker-card.rarity-legendary  { border-color: rgba(245,158,11,0.35); }
-.picker-card.selected.rarity-rare      { border-color: #3b82f6; }
-.picker-card.selected.rarity-epic      { border-color: #8b5cf6; }
-.picker-card.selected.rarity-legendary { border-color: #f59e0b; }
+.picker-card.rarity-rare       { border-color: rgba(88, 137, 186, 0.35); }
+.picker-card.rarity-epic       { border-color: rgba(143, 116, 184, 0.35); }
+.picker-card.rarity-legendary  { border-color: rgba(196, 154, 86, 0.35); }
+.picker-card.selected.rarity-rare      { border-color: #5889ba; }
+.picker-card.selected.rarity-epic      { border-color: #8f74b8; }
+.picker-card.selected.rarity-legendary { border-color: var(--color-accent-gold); }
 
 .picker-sprite {
   width: 52px;
@@ -702,9 +702,9 @@ onMounted(async () => {
   align-items: center;
   gap: 0.6rem;
   padding: 0.6rem 0.85rem;
-  background: rgba(102,126,234,0.1);
-  border: 1px solid rgba(102,126,234,0.3);
-  border-radius: 10px;
+  background: var(--color-brand-subtle);
+  border: 1px solid var(--color-border-brand);
+  border-radius: var(--radius-lg);
 }
 
 .add-confirm :deep(.btn-create) {

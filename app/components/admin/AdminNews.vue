@@ -376,18 +376,16 @@ onMounted(async () => {
 .news-admin-card {
   display: flex;
   flex-direction: column;
-  background: var(--bg-glass-lighter);
+  background: var(--color-bg-darker);
   border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  transition: all 0.25s ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .news-admin-card:hover {
-  background: var(--bg-glass-light);
-  border-color: var(--color-border-brand-light);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-brand);
 }
 
 .news-admin-cover {

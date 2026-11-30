@@ -12,9 +12,7 @@
         <div v-if="user?.level" class="progress-card">
           <div class="progress-head">
             <span class="progress-level">
-              <span class="progress-level-icon" aria-hidden="true">
-                <Papicon name="star" :size="14" />
-              </span>
+              <Papicon name="star" :size="14" class="progress-level-star" aria-hidden="true" />
               {{ $t('play.playComponent.level', { level: user.level }) }}
             </span>
             <span class="progress-xp">{{ $t('play.playComponent.xpTotal', { xp: user.xp ?? 0 }) }}</span>
@@ -36,10 +34,10 @@
           :class="{ active: mode === 'deck' }"
           @click="mode = 'deck'"
         >
-          <span class="mode-icon mode-icon--sky" aria-hidden="true">
-            <Papicon name="folder" :size="20" />
+          <span class="mode-head">
+            <Papicon name="folder" :size="16" class="mode-icon-inline" aria-hidden="true" />
+            <span class="mode-title">{{ $t('play.playComponent.deckBuilderTitle') }}</span>
           </span>
-          <span class="mode-title">{{ $t('play.playComponent.deckBuilderTitle') }}</span>
           <span class="mode-desc">{{ $t('play.playComponent.deckBuilderDesc') }}</span>
         </button>
         <button
@@ -47,10 +45,10 @@
           :class="{ active: mode === 'local' }"
           @click="mode = 'local'"
         >
-          <span class="mode-icon mode-icon--azure" aria-hidden="true">
-            <Papicon name="play" :size="20" />
+          <span class="mode-head">
+            <Papicon name="play" :size="16" class="mode-icon-inline" aria-hidden="true" />
+            <span class="mode-title">{{ $t('play.playComponent.localMatchTitle') }}</span>
           </span>
-          <span class="mode-title">{{ $t('play.playComponent.localMatchTitle') }}</span>
           <span class="mode-desc">{{ $t('play.playComponent.localMatchDesc') }}</span>
         </button>
         <button
@@ -58,10 +56,10 @@
           :class="{ active: mode === 'bot' }"
           @click="mode = 'bot'"
         >
-          <span class="mode-icon mode-icon--slate" aria-hidden="true">
-            <Papicon name="ghost" :size="20" />
+          <span class="mode-head">
+            <Papicon name="ghost" :size="16" class="mode-icon-inline" aria-hidden="true" />
+            <span class="mode-title">{{ $t('play.playComponent.botMatchTitle') }}</span>
           </span>
-          <span class="mode-title">{{ $t('play.playComponent.botMatchTitle') }}</span>
           <span class="mode-desc">{{ $t('play.playComponent.botMatchDesc') }}</span>
         </button>
         <button
@@ -69,10 +67,10 @@
           :class="{ active: mode === 'chests' }"
           @click="mode = 'chests'"
         >
-          <span class="mode-icon mode-icon--gold" aria-hidden="true">
-            <Papicon name="archive" :size="20" />
+          <span class="mode-head">
+            <Papicon name="archive" :size="16" class="mode-icon-inline" aria-hidden="true" />
+            <span class="mode-title">{{ $t('play.playComponent.chestsTitle') }}</span>
           </span>
-          <span class="mode-title">{{ $t('play.playComponent.chestsTitle') }}</span>
           <span class="mode-desc">{{ $t('play.playComponent.chestsDesc') }}</span>
         </button>
       </div>
@@ -130,10 +128,9 @@ const progressPercent = computed(() => {
 .progress-card {
   margin: 1.25rem 0 0.25rem;
   padding: 0.9rem 1.15rem;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-lighter);
-  background: var(--bg-glass-lighter);
-  box-shadow: var(--shadow-inset-highlight);
+  background: var(--color-bg-primary);
 }
 
 .progress-head {
@@ -153,14 +150,7 @@ const progressPercent = computed(() => {
   color: var(--color-text-primary);
 }
 
-.progress-level-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-sm);
-  background: rgba(224, 179, 110, 0.16);
+.progress-level-star {
   color: var(--color-accent-gold);
 }
 
@@ -179,9 +169,9 @@ const progressPercent = computed(() => {
 }
 
 .progress-track {
-  height: 8px;
+  height: 6px;
   border-radius: var(--radius-full);
-  background: var(--bg-glass-medium);
+  background: var(--color-bg-secondary);
   overflow: hidden;
 }
 
@@ -189,7 +179,7 @@ const progressPercent = computed(() => {
   height: 100%;
   border-radius: var(--radius-full);
   background: var(--color-brand-primary);
-  transition: width 0.35s ease;
+  transition: width 0.3s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -199,7 +189,7 @@ const progressPercent = computed(() => {
 .mode-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 0.85rem;
+  gap: 0.75rem;
   margin-bottom: 1.75rem;
 }
 
@@ -208,67 +198,40 @@ const progressPercent = computed(() => {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.35rem;
-  padding: 1.15rem 1.2rem;
-  border-radius: var(--radius-xl);
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-lighter);
-  background: var(--bg-glass-lighter);
+  background: var(--color-bg-primary);
   color: var(--color-text-primary);
   cursor: pointer;
   text-align: left;
-  box-shadow: var(--shadow-inset-highlight);
-  transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .mode-card:hover {
-  transform: translateY(-2px);
   border-color: var(--color-border-light);
-  background: var(--bg-glass-light);
+  background: var(--color-bg-secondary);
 }
 
 .mode-card.active {
   border-color: var(--color-brand-primary);
-  background: rgba(107, 150, 173, 0.1);
+  background: var(--color-bg-secondary);
 }
 
-.mode-icon {
+.mode-head {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  margin-bottom: 0.35rem;
-  border: 1px solid transparent;
-  transition: transform var(--transition-fast);
+  gap: 0.45rem;
 }
 
-.mode-card:hover .mode-icon,
-.mode-card.active .mode-icon {
-  transform: scale(1.05);
+.mode-icon-inline {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
 }
 
-.mode-icon--sky {
-  background: rgba(114, 188, 224, 0.14);
-  border-color: rgba(114, 188, 224, 0.25);
+.mode-card.active .mode-icon-inline {
   color: var(--color-brand-primary-light);
-}
-
-.mode-icon--azure {
-  background: rgba(96, 165, 250, 0.14);
-  border-color: rgba(96, 165, 250, 0.25);
-  color: var(--owner-a);
-}
-
-.mode-icon--slate {
-  background: rgba(148, 163, 184, 0.14);
-  border-color: rgba(148, 163, 184, 0.25);
-  color: #cbd5e1;
-}
-
-.mode-icon--gold {
-  background: rgba(224, 179, 110, 0.14);
-  border-color: rgba(224, 179, 110, 0.26);
-  color: var(--color-accent-gold);
 }
 
 .mode-title {
@@ -286,13 +249,12 @@ const progressPercent = computed(() => {
 
 .mode-fade-enter-active,
 .mode-fade-leave-active {
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity 0.14s ease;
 }
 
 .mode-fade-enter-from,
 .mode-fade-leave-to {
   opacity: 0;
-  transform: translateY(6px);
 }
 
 @media (max-width: 560px) {
@@ -301,7 +263,7 @@ const progressPercent = computed(() => {
 
 @media (prefers-reduced-motion: reduce) {
   .mode-card,
-  .mode-icon,
+  .mode-icon-inline,
   .mode-fade-enter-active,
   .mode-fade-leave-active {
     transition: none;

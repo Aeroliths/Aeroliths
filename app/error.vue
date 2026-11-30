@@ -5,11 +5,6 @@
         <!-- Error Code -->
         <h1 class="error-code">{{ error.statusCode }}</h1>
 
-        <!-- Error Icon -->
-        <div class="error-icon">
-          <Papicon :name="errorIcon" :size="44" class="icon" />
-        </div>
-
         <!-- Error Message -->
         <h2 class="error-title">{{ errorTitle }}</h2>
         <p class="error-description">{{ errorDescription }}</p>
@@ -72,18 +67,11 @@
         </div>
       </div>
     </div>
-
-    <!-- Floating lithos -->
-    <div class="floating-lithos lithos-1"></div>
-    <div class="floating-lithos lithos-2"></div>
-    <div class="floating-lithos lithos-3"></div>
-    <div class="floating-lithos lithos-4"></div>
   </div>
 </template>
 
 <script setup lang="ts">
 import Papicon from '~/components/Papicon.vue'
-import type { PapiconName } from '~/utils/papicons'
 
 const props = defineProps({
   error: {
@@ -93,21 +81,6 @@ const props = defineProps({
 })
 
 const isDev = import.meta.dev
-
-const errorIcon = computed<PapiconName>(() => {
-  switch (props.error.statusCode) {
-    case 404:
-      return 'search'
-    case 403:
-      return 'lock'
-    case 418:
-      return 'sparkles'
-    case 500:
-      return 'alert-triangle'
-    default:
-      return 'alert-circle'
-  }
-})
 
 const errorTitle = computed(() => {
   switch (props.error.statusCode) {
@@ -170,43 +143,24 @@ useSeoMeta({
 }
 
 .error-content {
-  background: var(--bg-glass-card);
-  backdrop-filter: blur(12px);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-2xl);
-  padding: var(--spacing-4xl) var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-3xl) var(--spacing-xl);
   text-align: center;
-  box-shadow: var(--shadow-2xl);
+  box-shadow: var(--shadow-lg);
 }
 
 /* Error code */
 .error-code {
   font-family: var(--font-display);
-  font-size: 6.5rem;
+  font-size: 5.25rem;
   font-weight: 700;
-  color: var(--color-text-primary);
-  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brand-primary-light);
+  margin: 0 0 var(--spacing-sm) 0;
   line-height: 1;
   letter-spacing: -0.04em;
-}
-
-/* Icon */
-.error-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 72px;
-  height: 72px;
-  border-radius: var(--radius-2xl);
-  background: rgba(114, 188, 224, 0.12);
-  border: 1px solid var(--color-border-brand-light);
-  color: var(--color-brand-primary-light);
-  margin: var(--spacing-md) 0 var(--spacing-lg);
-}
-
-.error-icon .icon {
-  width: 36px;
-  height: 36px;
 }
 
 /* Title & description */
@@ -253,9 +207,7 @@ useSeoMeta({
 }
 
 .error-btn--primary:hover {
-  background: var(--gradient-primary-hover);
-  box-shadow: var(--shadow-hover-brand);
-  transform: translateY(-1px);
+  background: var(--color-brand-primary-light);
 }
 
 .error-btn--ghost {
@@ -397,100 +349,10 @@ useSeoMeta({
   color: var(--color-brand-primary-dark);
 }
 
-/* Ambient glows */
-.ambient-glow {
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ambient-glow--sky {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(122, 184, 212, 0.1) 0%, transparent 70%);
-  top: -10%;
-  right: -5%;
-  animation: drift 16s ease-in-out infinite alternate;
-}
-
-.ambient-glow--stone {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(160, 140, 110, 0.06) 0%, transparent 70%);
-  bottom: -5%;
-  left: -5%;
-  animation: drift 20s ease-in-out infinite alternate-reverse;
-}
-
-/* Floating lithos */
-.floating-lithos {
-  position: absolute;
-  background: linear-gradient(135deg, rgba(122, 184, 212, 0.12), rgba(74, 127, 165, 0.08));
-  border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-lg);
-  animation: float 8s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.lithos-1 {
-  width: 48px;
-  height: 48px;
-  top: 15%;
-  left: 12%;
-  animation-delay: 0s;
-}
-
-.lithos-2 {
-  width: 64px;
-  height: 64px;
-  top: 20%;
-  right: 10%;
-  animation-delay: -2s;
-  border-radius: var(--radius-xl);
-}
-
-.lithos-3 {
-  width: 36px;
-  height: 36px;
-  bottom: 25%;
-  left: 8%;
-  animation-delay: -4s;
-}
-
-.lithos-4 {
-  width: 52px;
-  height: 52px;
-  bottom: 15%;
-  right: 15%;
-  animation-delay: -6s;
-  border-radius: var(--radius-md);
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-18px) rotate(8deg);
-  }
-}
-
-@keyframes drift {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(15px, -20px) scale(1.08); }
-}
-
 /* Responsive */
 @media (max-width: 768px) {
   .error-code {
-    font-size: 5rem;
-  }
-
-  .error-icon .icon {
-    width: 44px;
-    height: 44px;
+    font-size: 4rem;
   }
 
   .error-title {
@@ -498,15 +360,11 @@ useSeoMeta({
   }
 
   .error-content {
-    padding: var(--spacing-3xl) var(--spacing-lg);
+    padding: var(--spacing-2xl) var(--spacing-lg);
   }
 
   .error-actions {
     flex-direction: column;
-  }
-
-  .floating-lithos {
-    display: none;
   }
 }
 </style>

@@ -1,38 +1,47 @@
 {
   "home": {
     "hero": {
-      "tag": "Jeu de stratégie",
-      "tagline": "Jouez. Conquérez. Dominez.",
-      "desc": "Un jeu de stratégie créé par des fans, inspiré de Skylanders Skystones.",
+      "tag": "Jeu de plateau tactique",
+      "tagline": "Duel tactique sur grille élémentaire.",
+      "desc": "Composez votre main de Lithos, comparez les quatre côtés de chaque pierre et retournez les pièces adverses directement dans votre navigateur.",
       "playNow": "Jouer maintenant",
       "rules": "Règles",
       "wip": {
-        "title": "Projet en cours de développement",
-        "desc": "Aeroliths est encore en développement actif. Certaines fonctionnalités sont incomplètes ou peuvent évoluer."
+        "title": "En développement actif",
+        "desc": "Aeroliths est encore incomplet ; certaines fonctionnalités peuvent évoluer."
       }
     },
     "features": {
-      "fastMatches": { "title": "Parties rapides", "desc": "Des parties rapides sur un plateau 3x3. Chaque coup compte." },
-      "deepStrategy": { "title": "Stratégie profonde", "desc": "4 valeurs directionnelles par pierre. Maîtrisez les mécaniques." },
-      "rankedPlay": { "title": "Parties classées", "desc": "Grimpez dans le classement et prouvez votre valeur." }
+      "fastMatches": {
+        "title": "Plateaux 3×3 à 5×5",
+        "desc": "Neuf à vingt-cinq cases par manche. Chaque pose modifie immédiatement les lignes de capture."
+      },
+      "deepStrategy": {
+        "title": "Quatre côtés et quatre éléments",
+        "desc": "Puissances directionnelles, cycle Feu-Vent-Terre-Eau et règles Identique, Plus ou Combo à la carte."
+      },
+      "rankedPlay": {
+        "title": "Collection et classement",
+        "desc": "Débloquez de nouveaux Lithos au fil des niveaux, affinez votre deck et suivez vos résultats."
+      }
     },
     "cta": {
-      "title": "Prêt à jouer ?",
-      "desc": "Rejoignez la communauté et lancez votre première partie dès aujourd'hui.",
-      "getStarted": "Commencer",
+      "title": "Prêt à lancer une manche ?",
+      "desc": "Créez votre compte gratuit ou rejoignez les joueurs sur Discord.",
+      "getStarted": "Créer un compte",
       "discord": "Discord"
     },
     "about": {
       "title": "Qu'est-ce qu'Aeroliths ?",
       "p1": "Aeroliths est un jeu de stratégie en ligne gratuit, créé par des fans et inspiré de Skylanders Skystones. Deux joueurs s'affrontent sur une grille tactique, plaçant tour à tour des Lithos élémentaires pour capturer les pièces adverses. Chaque Lithos possède ses propres valeurs d'attaque sur ses quatre côtés, et le joueur qui contrôle le plus de pierres à la fin de la partie remporte la victoire.",
-      "p2": "Construisez un deck adapté à votre style de jeu, apprenez les forces et faiblesses des quatre éléments (Feu, Eau, Terre et Air), et grimpez dans le classement face à des joueurs du monde entier. Le jeu fonctionne entièrement dans votre navigateur - aucun téléchargement requis.",
-      "featuresTitle": "Fonctionnalités clés",
+      "p2": "Construisez un deck adapté à votre style de jeu, apprenez les forces et faiblesses des quatre éléments (Feu, Eau, Terre et Air), et grimpez dans le classement face à d'autres joueurs. Le jeu fonctionne entièrement dans votre navigateur sans téléchargement.",
+      "featuresTitle": "Caractéristiques",
       "features": {
-        "free": { "title": "Gratuit", "desc": "sans publicité, sans paywall, sans microtransaction." },
-        "strategy": { "title": "Profondeur stratégique", "desc": "chaque placement compte et les éléments se contrent entre eux." },
-        "deckBuilding": { "title": "Construction de deck", "desc": "collectionnez des Lithos et assemblez le deck parfait." },
-        "online": { "title": "Parties en ligne", "desc": "défiez vos amis ou grimpez dans le classement." },
-        "browser": { "title": "Dans le navigateur", "desc": "jouez instantanément sur ordinateur ou mobile, sans installation." }
+        "free": { "title": "Gratuit", "desc": "Sans publicité, sans paywall, sans microtransaction." },
+        "strategy": { "title": "Profondeur tactique", "desc": "Chaque placement compte et les éléments se contrent entre eux." },
+        "deckBuilding": { "title": "Construction de deck", "desc": "Collectionnez des Lithos et assemblez votre main." },
+        "online": { "title": "Parties et classement", "desc": "Affrontez le bot ou un ami en local, et suivez votre progression." },
+        "browser": { "title": "Dans le navigateur", "desc": "Jouez instantanément sur ordinateur ou mobile, sans installation." }
       }
     },
     "meta": {

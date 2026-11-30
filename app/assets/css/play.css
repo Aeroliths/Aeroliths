@@ -8,14 +8,8 @@
 }
 
 .play-container {
-  max-width: 1220px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: var(--spacing-xl);
-  background: var(--bg-glass-card);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-3xl);
-  box-shadow: var(--shadow-xl), var(--shadow-inset-highlight);
 }
 
 .play-header {
@@ -24,7 +18,7 @@
 
 .play-header h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.5vw, 2.4rem);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 700;
   margin-bottom: var(--spacing-xxs);
   color: var(--color-text-primary);
@@ -43,10 +37,5 @@
 @media (max-width: 768px) {
   .play-page {
     padding: var(--spacing-md);
-  }
-
-  .play-container {
-    padding: var(--spacing-md);
-    border-radius: var(--radius-2xl);
   }
 }

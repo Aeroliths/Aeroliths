@@ -111,8 +111,7 @@ const cancelDeletion = async () => {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 12, 18, 0.78);
-  backdrop-filter: blur(6px);
+  background: var(--overlay-base);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -122,7 +121,7 @@ const cancelDeletion = async () => {
 .modal {
   background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   padding: var(--spacing-xl);
   max-width: 480px;
   width: 90%;

@@ -72,7 +72,7 @@ export default defineNuxtConfig({
         { name: 'twitter:description', content: 'Free online strategy game inspired by Skylanders Skystones. Build your deck, master the elements, dominate the board.' },
         { name: 'twitter:image', content: 'https://aeroliths.fr/placeholder-background.jpg' },
         // Theme
-        { name: 'theme-color', content: '#14161a' },
+        { name: 'theme-color', content: '#111317' },
       ],
     },
   },

@@ -20,7 +20,7 @@ const sameWall: CaptureRules = { same: true, plus: false, combo: false, wall: tr
 const plusWall: CaptureRules = { same: false, plus: true, combo: false, wall: true }
 const sameNoWall: CaptureRules = { same: true, plus: false, combo: false, wall: false }
 
-describe('Wall rule — Same', () => {
+describe('Wall rule - Same', () => {
   it('the two board edges of a corner count as value-10 matches', () => {
     // A plays the top-left corner. Its up/left spikes are 10, facing the walls.
     // Its right spike (3) ties the enemy's left spike (3): one real Same match.
@@ -52,7 +52,7 @@ describe('Wall rule — Same', () => {
 
   it('a non-10 spike facing a wall does not count as a Same match', () => {
     // Right spike is 9, not 10, so the right wall is not a match; only the down
-    // neighbour ties — one match, no Same.
+    // neighbour ties - one match, no Same.
     let match = createMatch({
       size: 3,
       rules: sameWall,
@@ -67,7 +67,7 @@ describe('Wall rule — Same', () => {
   })
 })
 
-describe('Wall rule — Plus', () => {
+describe('Wall rule - Plus', () => {
   it('a wall contributes 10 to the edge sum', () => {
     // Corner (0,0): up spike 5 -> wall sum 15. Right spike 5 vs enemy left 10 -> sum 15.
     // Two sides sum to 15 -> Plus flips the enemy. Basic does not (5 < 10).

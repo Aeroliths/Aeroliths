@@ -29,10 +29,9 @@
   max-width: 600px;
   margin: 100px auto;
   padding: var(--spacing-3xl);
-  background: var(--bg-glass-light);
-  backdrop-filter: blur(10px);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   text-align: center;
 }
 
@@ -119,12 +118,10 @@
    TAB CONTENT
    ========================================= */
 .tab-content {
-  background: var(--bg-glass-card);
-  backdrop-filter: blur(14px);
+  background: var(--color-bg-primary);
   padding: var(--spacing-xl);
-  border-radius: var(--radius-2xl);
-  border: 1px solid var(--color-border-lighter);
-  box-shadow: var(--shadow-lg), var(--shadow-inset-highlight);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
 }
 
 .tab-content h2 {
@@ -425,19 +422,17 @@ tr:hover td {
 }
 
 .lithos-card {
-  background: var(--bg-glass-lighter);
+  background: var(--color-bg-darker);
   border: 1px solid var(--color-border-lighter);
   padding: var(--spacing-lg);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   text-align: center;
-  transition: all 0.25s ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .lithos-card:hover {
-  background: var(--bg-glass-light);
-  border-color: var(--color-border-brand-light);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-brand);
 }
 
 .lithos-sprite {
@@ -530,19 +525,18 @@ tr:hover td {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--overlay-base);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  backdrop-filter: blur(4px);
 }
 
 .modal {
   background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
   padding: var(--spacing-xl);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   max-width: 500px;
   width: 90%;
   max-height: 90vh;
@@ -1050,16 +1044,16 @@ tr:hover td {
 
 .picker-card.selected {
   border-color: var(--color-brand-primary);
-  background: rgba(102, 126, 234, 0.15);
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  background: var(--color-brand-subtle);
+  box-shadow: var(--shadow-focus);
 }
 
-.picker-card.rarity-rare      { border-color: rgba(59, 130, 246, 0.3); }
-.picker-card.rarity-epic      { border-color: rgba(139, 92, 246, 0.3); }
-.picker-card.rarity-legendary { border-color: rgba(245, 158, 11, 0.3); }
-.picker-card.selected.rarity-rare      { border-color: #3b82f6; }
-.picker-card.selected.rarity-epic      { border-color: #8b5cf6; }
-.picker-card.selected.rarity-legendary { border-color: #f59e0b; }
+.picker-card.rarity-rare      { border-color: rgba(88, 137, 186, 0.35); }
+.picker-card.rarity-epic      { border-color: rgba(143, 116, 184, 0.35); }
+.picker-card.rarity-legendary { border-color: rgba(196, 154, 86, 0.35); }
+.picker-card.selected.rarity-rare      { border-color: #5889ba; }
+.picker-card.selected.rarity-epic      { border-color: #8f74b8; }
+.picker-card.selected.rarity-legendary { border-color: var(--color-accent-gold); }
 
 .picker-sprite {
   width: 56px;
@@ -1087,8 +1081,8 @@ tr:hover td {
   align-items: center;
   gap: var(--spacing-sm);
   padding: 0.6rem 0.75rem;
-  background: rgba(102, 126, 234, 0.1);
-  border: 1px solid rgba(102, 126, 234, 0.3);
+  background: var(--color-brand-subtle);
+  border: 1px solid var(--color-border-brand);
   border-radius: var(--radius-lg);
   flex-wrap: wrap;
 }
@@ -1261,25 +1255,25 @@ tr:hover td {
 }
 
 .stat-card {
-  background: var(--bg-glass-light);
+  background: var(--color-bg-darker);
   border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-xs);
-  transition: all 0.25s ease;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  border-color: var(--color-border-subtle);
 }
 
 .stat-value {
   font-size: var(--font-4xl);
-  font-weight: 900;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
   line-height: 1;
 }
@@ -1342,8 +1336,8 @@ tr:hover td {
 }
 
 .stat-card--clickable:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-2xl);
+  border-color: var(--color-border-brand);
+  background: var(--color-bg-secondary);
 }
 
 .stat-hint {

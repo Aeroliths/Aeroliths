@@ -133,16 +133,15 @@ useSeoMeta({
   display: inline-block;
   margin-top: var(--spacing-lg);
   padding: var(--spacing-sm) var(--spacing-xl);
-  background: var(--gradient-brand);
-  border-radius: var(--radius-lg);
-  color: var(--color-text-primary);
+  background: var(--color-brand-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-bg-base);
   font-weight: var(--font-semibold);
   text-decoration: none;
   transition: var(--transition-all);
 }
 
 .reset-login-link:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
+  background: var(--color-brand-primary-light);
 }
 </style>
