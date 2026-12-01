@@ -30,7 +30,6 @@
     "@prisma/adapter-pg": "^7.6.0",
     "@prisma/client": "^7.6.0",
     "@tiptap/extension-image": "^3.23.6",
-    "@tiptap/pm": "^3.23.6",
     "@tiptap/starter-kit": "^3.23.6",
     "@tiptap/vue-3": "^3.23.6",
     "arangojs": "^10.3.1",
