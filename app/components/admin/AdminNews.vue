@@ -6,7 +6,7 @@
       <button @click="openCreateModal" class="btn-create">Create New News</button>
       <div class="search-bar">
         <input v-model="searchQuery" type="text" placeholder="Search news by title..." class="search-input" />
-        <span class="search-icon">🔍</span>
+        <span class="search-icon" aria-hidden="true"><Papicon name="search" :size="16" /></span>
       </div>
     </div>
 
@@ -143,6 +143,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import Papicon from '~/components/Papicon.vue'
 import { useAuth } from '~/composables/useAuth'
 import NewsEditor from '~/components/admin/NewsEditor.vue'
 
@@ -375,18 +376,16 @@ onMounted(async () => {
 .news-admin-card {
   display: flex;
   flex-direction: column;
-  background: var(--bg-glass-lighter);
+  background: var(--color-bg-darker);
   border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  transition: all 0.25s ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .news-admin-card:hover {
-  background: var(--bg-glass-light);
-  border-color: var(--color-border-brand-light);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-brand);
 }
 
 .news-admin-cover {
@@ -411,7 +410,7 @@ onMounted(async () => {
   justify-content: center;
   color: var(--color-text-subtle);
   font-size: var(--font-sm);
-  border: 1px dashed var(--color-border-lighter);
+  border: 1px solid var(--color-border-lighter);
   background: var(--bg-glass-lighter);
 }
 
@@ -562,7 +561,7 @@ onMounted(async () => {
   width: 100%;
   padding: var(--spacing-sm);
   background: var(--bg-glass-light);
-  border: 1px dashed var(--color-border-brand-light);
+  border: 1px solid var(--color-border-brand-light);
   border-radius: var(--radius-lg);
   color: var(--color-text-secondary);
   font-size: var(--font-sm);

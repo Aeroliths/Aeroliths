@@ -15,13 +15,10 @@
 
 .friends-panel h1 {
   color: var(--color-text-primary);
-  font-size: var(--font-6xl);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
   margin-bottom: var(--spacing-xl);
-  text-align: center;
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  text-align: left;
 }
 
 /* =========================================
@@ -55,31 +52,31 @@
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  background: #ef4444;
+  background: var(--color-error);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
-  border-radius: 99px;
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--radius-full);
   line-height: 1;
 }
 
 .tabs button.active {
-  color: var(--color-brand-primary);
+  color: var(--color-brand-primary-light);
   border-bottom-color: var(--color-brand-primary);
 }
 
 .tabs button:hover {
-  color: var(--color-brand-primary-light);
+  color: var(--color-text-primary);
 }
 
 /* =========================================
    TAB CONTENT
    ========================================= */
 .tab-content {
-  background: var(--bg-glass-light);
-  backdrop-filter: blur(10px);
+  background: var(--color-bg-primary);
   padding: var(--spacing-xl);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   border: 1px solid var(--color-border-light);
 }
 
@@ -245,7 +242,8 @@
 
 .add-btn {
   background: var(--gradient-primary);
-  color: var(--color-text-primary);
+  color: var(--color-bg-base);
+  font-weight: var(--font-semibold);
 }
 
 .accept-btn {
@@ -298,9 +296,9 @@
 
 .success-message {
   padding: var(--spacing-sm) var(--spacing-md);
-  background: var(--color-success-bg-alt);
-  color: var(--color-success);
-  border: 1px solid rgba(76, 175, 80, 0.2);
+  background: var(--color-success-bg);
+  color: var(--color-success-light);
+  border: 1px solid rgba(79, 157, 115, 0.3);
   border-radius: var(--radius-lg);
   font-size: var(--font-sm);
   margin-bottom: var(--spacing-lg);

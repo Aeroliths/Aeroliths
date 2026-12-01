@@ -51,7 +51,7 @@ function synth(name: SoundName) {
     osc.start(t)
     osc.stop(t + (name === 'win' ? 0.5 : 0.15))
   } catch {
-    /* Web Audio unavailable (e.g. tests) — ignore */
+    /* Web Audio unavailable (e.g. tests) - ignore */
   }
 }
 

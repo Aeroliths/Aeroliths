@@ -1,18 +1,9 @@
 <template>
   <div class="error-page">
-    <!-- Ambient glows -->
-    <div class="ambient-glow ambient-glow--sky"></div>
-    <div class="ambient-glow ambient-glow--stone"></div>
-
     <div class="error-container">
       <div class="error-content">
         <!-- Error Code -->
         <h1 class="error-code">{{ error.statusCode }}</h1>
-
-        <!-- Error Icon -->
-        <div class="error-icon">
-          <UIcon :name="errorIcon" class="icon" />
-        </div>
 
         <!-- Error Message -->
         <h2 class="error-title">{{ errorTitle }}</h2>
@@ -56,24 +47,15 @@
 
         <!-- Action Buttons -->
         <div class="error-actions">
-          <UButton
-            to="/"
-            color="primary"
-            size="lg"
-            icon="i-heroicons-home"
-          >
-            Back to Home
-          </UButton>
+          <NuxtLink to="/" class="error-btn error-btn--primary">
+            <Papicon name="home" :size="17" />
+            <span>Back to Home</span>
+          </NuxtLink>
 
-          <UButton
-            @click="handleError"
-            color="neutral"
-            variant="outline"
-            size="lg"
-            icon="i-heroicons-arrow-path"
-          >
-            Try Again
-          </UButton>
+          <button type="button" @click="handleError" class="error-btn error-btn--ghost">
+            <Papicon name="arrow-right" :size="17" />
+            <span>Try Again</span>
+          </button>
         </div>
 
         <!-- Additional Info for Dev -->
@@ -85,16 +67,12 @@
         </div>
       </div>
     </div>
-
-    <!-- Floating lithos -->
-    <div class="floating-lithos lithos-1"></div>
-    <div class="floating-lithos lithos-2"></div>
-    <div class="floating-lithos lithos-3"></div>
-    <div class="floating-lithos lithos-4"></div>
   </div>
 </template>
 
 <script setup lang="ts">
+import Papicon from '~/components/Papicon.vue'
+
 const props = defineProps({
   error: {
     type: Object,
@@ -103,21 +81,6 @@ const props = defineProps({
 })
 
 const isDev = import.meta.dev
-
-const errorIcon = computed(() => {
-  switch (props.error.statusCode) {
-    case 404:
-      return 'i-heroicons-magnifying-glass-circle'
-    case 403:
-      return 'i-heroicons-lock-closed'
-    case 418:
-      return 'i-heroicons-beaker'
-    case 500:
-      return 'i-heroicons-exclamation-triangle'
-    default:
-      return 'i-heroicons-x-circle'
-  }
-})
 
 const errorTitle = computed(() => {
   switch (props.error.statusCode) {
@@ -180,38 +143,24 @@ useSeoMeta({
 }
 
 .error-content {
-  background: var(--bg-glass-card);
-  backdrop-filter: blur(12px);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-2xl);
-  padding: var(--spacing-4xl) var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-3xl) var(--spacing-xl);
   text-align: center;
-  box-shadow: var(--shadow-2xl);
+  box-shadow: var(--shadow-lg);
 }
 
 /* Error code */
 .error-code {
-  font-size: 7rem;
-  font-weight: 900;
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin: 0;
+  font-family: var(--font-display);
+  font-size: 5.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brand-primary-light);
+  margin: 0 0 var(--spacing-sm) 0;
   line-height: 1;
   letter-spacing: -0.04em;
-}
-
-/* Icon */
-.error-icon {
-  margin: var(--spacing-md) 0 var(--spacing-lg);
-}
-
-.error-icon .icon {
-  width: 56px;
-  height: 56px;
-  color: var(--color-brand-primary);
-  opacity: 0.7;
 }
 
 /* Title & description */
@@ -235,6 +184,41 @@ useSeoMeta({
   gap: var(--spacing-sm);
   justify-content: center;
   flex-wrap: wrap;
+}
+
+.error-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-sm);
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+
+.error-btn--primary {
+  background: var(--gradient-primary);
+  color: var(--color-bg-base);
+}
+
+.error-btn--primary:hover {
+  background: var(--color-brand-primary-light);
+}
+
+.error-btn--ghost {
+  background: var(--bg-glass-medium);
+  border-color: var(--color-border-light);
+  color: var(--color-text-primary);
+}
+
+.error-btn--ghost:hover {
+  border-color: var(--color-border-brand);
+  color: var(--color-brand-primary-light);
 }
 
 /* Debug */
@@ -365,100 +349,10 @@ useSeoMeta({
   color: var(--color-brand-primary-dark);
 }
 
-/* Ambient glows */
-.ambient-glow {
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ambient-glow--sky {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(122, 184, 212, 0.1) 0%, transparent 70%);
-  top: -10%;
-  right: -5%;
-  animation: drift 16s ease-in-out infinite alternate;
-}
-
-.ambient-glow--stone {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(160, 140, 110, 0.06) 0%, transparent 70%);
-  bottom: -5%;
-  left: -5%;
-  animation: drift 20s ease-in-out infinite alternate-reverse;
-}
-
-/* Floating lithos */
-.floating-lithos {
-  position: absolute;
-  background: linear-gradient(135deg, rgba(122, 184, 212, 0.12), rgba(74, 127, 165, 0.08));
-  border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-lg);
-  animation: float 8s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.lithos-1 {
-  width: 48px;
-  height: 48px;
-  top: 15%;
-  left: 12%;
-  animation-delay: 0s;
-}
-
-.lithos-2 {
-  width: 64px;
-  height: 64px;
-  top: 20%;
-  right: 10%;
-  animation-delay: -2s;
-  border-radius: var(--radius-xl);
-}
-
-.lithos-3 {
-  width: 36px;
-  height: 36px;
-  bottom: 25%;
-  left: 8%;
-  animation-delay: -4s;
-}
-
-.lithos-4 {
-  width: 52px;
-  height: 52px;
-  bottom: 15%;
-  right: 15%;
-  animation-delay: -6s;
-  border-radius: var(--radius-md);
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-18px) rotate(8deg);
-  }
-}
-
-@keyframes drift {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(15px, -20px) scale(1.08); }
-}
-
 /* Responsive */
 @media (max-width: 768px) {
   .error-code {
-    font-size: 5rem;
-  }
-
-  .error-icon .icon {
-    width: 44px;
-    height: 44px;
+    font-size: 4rem;
   }
 
   .error-title {
@@ -466,15 +360,11 @@ useSeoMeta({
   }
 
   .error-content {
-    padding: var(--spacing-3xl) var(--spacing-lg);
+    padding: var(--spacing-2xl) var(--spacing-lg);
   }
 
   .error-actions {
     flex-direction: column;
-  }
-
-  .floating-lithos {
-    display: none;
   }
 }
 </style>

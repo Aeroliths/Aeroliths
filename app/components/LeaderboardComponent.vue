@@ -7,36 +7,45 @@
       <!-- Tab Navigation -->
       <div class="leaderboard-tabs">
         <button :class="{ active: activeTab === 'collection' }" @click="activeTab = 'collection'">
-          {{ $t('leaderboard.tabs.collection') }}
+          <Papicon name="folder" :size="16" />
+          <span>{{ $t('leaderboard.tabs.collection') }}</span>
         </button>
-        <button :class="{ active: activeTab === 'battles' }" @click="activeTab = 'battles'" class="tab-dev">
-          {{ $t('leaderboard.tabs.battles') }}
-          <span class="tab-dev-badge">{{ $t('leaderboard.tabs.inDev') }}</span>
+        <button :class="{ active: activeTab === 'battles' }" @click="activeTab = 'battles'">
+          <Papicon name="crown" :size="16" />
+          <span>{{ $t('leaderboard.tabs.battles') }}</span>
         </button>
       </div>
 
-      <!-- Battles Tab (In Development) -->
-      <div v-if="activeTab === 'battles'" class="leaderboard-dev">
-        <div class="dev-icon">&#x2694;&#xFE0F;</div>
-        <h2>{{ $t('leaderboard.battleSection.title') }}</h2>
-        <span class="dev-badge">{{ $t('leaderboard.battleSection.badge') }}</span>
-        <p>{{ $t('leaderboard.battleSection.desc') }}</p>
-        <div class="dev-preview">
-          <div class="dev-preview-header">
+      <!-- Battles Tab -->
+      <div v-if="activeTab === 'battles'" class="battle-board">
+        <div v-if="battlesLoading" class="loading">{{ $t('leaderboard.loading') }}</div>
+        <div v-if="battlesError" class="error-message">{{ battlesError }}</div>
+
+        <div v-if="!battlesLoading && !battlesError && battles.length === 0" class="battle-empty">
+          {{ $t('leaderboard.battleSection.empty') }}
+        </div>
+
+        <div v-if="battles.length > 0" class="ranking-table">
+          <div class="ranking-header">
             <span class="col-rank">{{ $t('leaderboard.battleSection.rank') }}</span>
             <span class="col-player">{{ $t('leaderboard.battleSection.player') }}</span>
+            <span>{{ $t('leaderboard.battleSection.level') }}</span>
             <span>{{ $t('leaderboard.battleSection.wins') }}</span>
             <span>{{ $t('leaderboard.battleSection.losses') }}</span>
             <span>{{ $t('leaderboard.battleSection.winRate') }}</span>
-            <span>{{ $t('leaderboard.battleSection.streak') }}</span>
           </div>
-          <div v-for="i in 5" :key="i" class="dev-preview-row">
-            <span class="col-rank">{{ i }}</span>
-            <span class="dev-placeholder-bar" :style="{ width: (120 - i * 15) + 'px' }"></span>
-            <span class="dev-placeholder-num"></span>
-            <span class="dev-placeholder-num"></span>
-            <span class="dev-placeholder-num"></span>
-            <span class="dev-placeholder-num"></span>
+          <div
+            v-for="player in battles"
+            :key="player.id"
+            class="battle-row"
+            @click="openProfile(player.username)"
+          >
+            <span class="col-rank">{{ player.rank }}</span>
+            <span class="col-player">{{ player.username }}</span>
+            <span>{{ player.level }}</span>
+            <span>{{ player.wins }}</span>
+            <span>{{ player.losses }}</span>
+            <span>{{ player.winRate }}%</span>
           </div>
         </div>
       </div>
@@ -57,13 +66,15 @@
             <span class="podium-score">{{ leaderboard[1].score }}{{ $t('leaderboard.ptsSuffix') }}</span>
             <div v-if="leaderboard[1].badges.length > 0" class="podium-badges">
               <span v-for="badge in leaderboard[1].badges.slice(0, 2)" :key="badge.name" class="badge-mini" :title="badge.description">
-                {{ getBadgeIcon(badge.name) }}
+                <Papicon :name="getBadgeIcon(badge.name)" :size="14" />
               </span>
             </div>
           </div>
 
           <div class="podium-spot podium-1" @click="openProfile(leaderboard[0].username)">
-            <div class="podium-crown">&#x1F451;</div>
+            <div class="podium-crown" aria-hidden="true">
+              <Papicon name="crown" :size="26" />
+            </div>
             <div class="podium-avatar podium-avatar--gold">
               <img v-if="leaderboard[0].profilePicture" :src="leaderboard[0].profilePicture" :alt="leaderboard[0].username" />
               <span v-else class="avatar-placeholder">{{ leaderboard[0].username[0].toUpperCase() }}</span>
@@ -73,7 +84,7 @@
             <span class="podium-score">{{ leaderboard[0].score }}{{ $t('leaderboard.ptsSuffix') }}</span>
             <div v-if="leaderboard[0].badges.length > 0" class="podium-badges">
               <span v-for="badge in leaderboard[0].badges.slice(0, 3)" :key="badge.name" class="badge-mini" :title="badge.description">
-                {{ getBadgeIcon(badge.name) }}
+                <Papicon :name="getBadgeIcon(badge.name)" :size="14" />
               </span>
             </div>
           </div>
@@ -88,7 +99,7 @@
             <span class="podium-score">{{ leaderboard[2].score }}{{ $t('leaderboard.ptsSuffix') }}</span>
             <div v-if="leaderboard[2].badges.length > 0" class="podium-badges">
               <span v-for="badge in leaderboard[2].badges.slice(0, 2)" :key="badge.name" class="badge-mini" :title="badge.description">
-                {{ getBadgeIcon(badge.name) }}
+                <Papicon :name="getBadgeIcon(badge.name)" :size="14" />
               </span>
             </div>
           </div>
@@ -135,9 +146,15 @@
             @click="openProfile(player.username)"
           >
             <span class="col-rank">
-              <span v-if="index === 0" class="rank-medal">&#x1F947;</span>
-              <span v-else-if="index === 1" class="rank-medal">&#x1F948;</span>
-              <span v-else-if="index === 2" class="rank-medal">&#x1F949;</span>
+              <span v-if="index === 0" class="rank-medal rank-medal--gold" aria-label="1st place">
+                <Papicon name="crown" :size="16" />
+              </span>
+              <span v-else-if="index === 1" class="rank-medal rank-medal--silver" aria-label="2nd place">
+                <Papicon name="star" :size="15" />
+              </span>
+              <span v-else-if="index === 2" class="rank-medal rank-medal--bronze" aria-label="3rd place">
+                <Papicon name="star" :size="15" />
+              </span>
               <span v-else>{{ index + 1 }}</span>
             </span>
             <span class="col-player">
@@ -159,7 +176,7 @@
             </span>
             <span class="col-badges">
               <span v-for="badge in player.badges.slice(0, 3)" :key="badge.name" class="badge-mini" :title="badge.description">
-                {{ getBadgeIcon(badge.name) }}
+                <Papicon :name="getBadgeIcon(badge.name)" :size="14" />
               </span>
               <span v-if="player.badges.length > 3" class="badge-more">+{{ player.badges.length - 3 }}</span>
             </span>
@@ -176,7 +193,9 @@
     <!-- Profile Modal -->
     <div v-if="showProfile" class="modal-overlay" @click="showProfile = false">
       <div class="profile-modal" @click.stop>
-        <button class="profile-close" @click="showProfile = false">&#x2715;</button>
+        <button class="profile-close" @click="showProfile = false" aria-label="Close">
+          <Papicon name="cross" :size="18" />
+        </button>
 
         <div v-if="profileLoading" class="loading">{{ $t('leaderboard.profile.loading') }}</div>
         <div v-if="profileError" class="error-message">{{ profileError }}</div>
@@ -203,12 +222,59 @@
             </button>
           </div>
 
+          <!-- Progression and record -->
+          <div class="profile-section profile-progression">
+            <h3>{{ $t('leaderboard.profile.progressionTitle') }}</h3>
+            <div class="progression-stats">
+              <span class="progression-stat">
+                <strong>{{ profile.level }}</strong>
+                {{ $t('leaderboard.profile.level') }}
+              </span>
+              <span class="progression-stat">
+                <strong>{{ profile.xp }}</strong>
+                {{ $t('leaderboard.profile.xp') }}
+              </span>
+              <span class="progression-stat">
+                <strong>{{ profile.record.wins }}</strong>
+                {{ $t('leaderboard.profile.wins') }}
+              </span>
+              <span class="progression-stat">
+                <strong>{{ profile.record.losses }}</strong>
+                {{ $t('leaderboard.profile.losses') }}
+              </span>
+              <span class="progression-stat">
+                <strong>{{ profile.record.winRate }}%</strong>
+                {{ $t('leaderboard.profile.winRate') }}
+              </span>
+            </div>
+
+            <div v-if="profile.recentMatches.length === 0" class="no-matches">
+              {{ $t('leaderboard.profile.noMatches') }}
+            </div>
+            <ul v-else class="recent-matches">
+              <li
+                v-for="(match, i) in profile.recentMatches"
+                :key="i"
+                class="recent-match"
+                :class="`result-${match.result}`"
+              >
+                <span class="match-result">{{ $t(`leaderboard.profile.result_${match.result}`) }}</span>
+                <span class="match-score">{{ match.scoreSelf }} - {{ match.scoreOpponent }}</span>
+                <span class="match-detail">{{ match.boardSize }}x{{ match.boardSize }}</span>
+                <span class="match-detail">{{ match.difficulty }}</span>
+                <span class="match-date">{{ formatDate(match.playedAt) }}</span>
+              </li>
+            </ul>
+          </div>
+
           <!-- Badges -->
           <div v-if="profile.badges.length > 0" class="profile-section">
             <h3>{{ $t('leaderboard.profile.badgesTitle') }}</h3>
             <div class="badges-grid">
               <div v-for="badge in profile.badges" :key="badge.name" class="badge-card">
-                <span class="badge-icon">{{ getBadgeIcon(badge.name) }}</span>
+                <span class="badge-icon">
+                  <Papicon :name="getBadgeIcon(badge.name)" :size="24" />
+                </span>
                 <span class="badge-name">{{ badge.name }}</span>
                 <span class="badge-desc">{{ badge.description }}</span>
               </div>
@@ -242,7 +308,9 @@
                 <div class="element-progress-header">
                   <span class="element-name">{{ el.name }}</span>
                   <span class="element-count">{{ el.owned }}/{{ el.total }}</span>
-                  <span v-if="el.completed" class="element-complete-badge">&#x2713;</span>
+                  <span v-if="el.completed" class="element-complete-badge">
+                    <Papicon name="check" :size="14" />
+                  </span>
                 </div>
                 <div class="element-bar-bg">
                   <div
@@ -263,7 +331,9 @@
                 <div class="element-progress-header">
                   <span :class="['rarity-tag', 'rarity-' + r.rarity.toLowerCase()]">{{ r.rarity }}</span>
                   <span class="element-count">{{ r.owned }}/{{ r.total }}</span>
-                  <span v-if="r.completed" class="element-complete-badge">&#x2713;</span>
+                  <span v-if="r.completed" class="element-complete-badge">
+                    <Papicon name="check" :size="14" />
+                  </span>
                 </div>
                 <div class="element-bar-bg">
                   <div
@@ -295,14 +365,54 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
+import Papicon from '~/components/Papicon.vue'
+import type { PapiconName } from '~/utils/papicons'
 import { useAuth } from '~/composables/useAuth'
 
 const { user } = useAuth()
+
+interface BattlePlayer {
+  rank: number
+  id: string
+  username: string
+  level: number
+  wins: number
+  losses: number
+  winRate: number
+}
+
+const battles = ref<BattlePlayer[]>([])
+const battlesLoading = ref(false)
+const battlesError = ref('')
+let battlesLoaded = false
+
+async function loadBattles() {
+  // Fetched the first time the tab is opened rather than on mount: most
+  // visitors never leave the collection tab, and this is a second ranking to
+  // build.
+  if (battlesLoaded) return
+  battlesLoading.value = true
+  battlesError.value = ''
+  try {
+    const response = await $fetch<{ data: { players: BattlePlayer[] } }>('/api/leaderboard/battles')
+    battles.value = response.data.players
+    battlesLoaded = true
+  } catch (err: any) {
+    battlesError.value = err.data?.statusMessage || 'Failed to load the battle ranking'
+  } finally {
+    battlesLoading.value = false
+  }
+}
+
 const { t } = useI18n()
 const currentUsername = computed(() => user.value?.username || '')
 
 const activeTab = ref<'collection' | 'battles'>('collection')
+
+watch(activeTab, (tab) => {
+  if (tab === 'battles') loadBattles()
+})
 const leaderboard = ref<any[]>([])
 const loading = ref(false)
 const error = ref('')
@@ -364,20 +474,20 @@ const openProfile = async (username: string) => {
   }
 }
 
-const getBadgeIcon = (name: string): string => {
-  const icons: Record<string, string> = {
-    'Full Collection': '\u{1F3C6}',
-    'Legendary': '\u{2B50}',
-    'Epic Collector': '\u{1F48E}',
-    'Rare Hunter': '\u{1F50D}',
-    'Completionist': '\u{2705}',
-    'Hoarder': '\u{1F4E6}',
-    'Collector': '\u{1F392}',
-    'Explorer': '\u{1F9ED}',
+const getBadgeIcon = (name: string): PapiconName => {
+  const icons: Record<string, PapiconName> = {
+    'Full Collection': 'crown',
+    'Legendary': 'star',
+    'Epic Collector': 'sparkles',
+    'Rare Hunter': 'search',
+    'Completionist': 'check',
+    'Hoarder': 'archive',
+    'Collector': 'folder',
+    'Explorer': 'map-pin',
   }
   // Element mastery badges
-  if (name.endsWith(' Master')) return '\u{1F525}'
-  return icons[name] || '\u{1F3C5}'
+  if (name.endsWith(' Master')) return 'sun'
+  return icons[name] || 'bookmark'
 }
 
 const formatDate = (date: string) => new Date(date).toLocaleDateString()

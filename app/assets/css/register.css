@@ -3,7 +3,7 @@
    ========================================= */
 
 .register-page {
-  min-height: 100vh;
+  min-height: calc(100vh - 140px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,41 +12,36 @@
 
 .register-container {
   width: 100%;
-  max-width: 550px;
+  max-width: 520px;
 }
 
 .register-card {
-  background: var(--bg-glass-light);
-  backdrop-filter: blur(10px);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-2xl);
-  padding: var(--spacing-3xl) var(--spacing-2xl);
-  box-shadow: var(--shadow-2xl);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow-md);
 }
 
 /* =========================================
    HEADER
    ========================================= */
 .register-header {
-  text-align: center;
+  text-align: left;
   margin-bottom: var(--spacing-xl);
 }
 
 .register-header h1 {
-  font-size: var(--font-5xl);
-  font-weight: var(--font-bold);
+  font-size: 1.65rem;
+  font-weight: 700;
   color: var(--color-text-primary);
-  margin: 0 0 var(--spacing-xs) 0;
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  margin: 0 0 var(--spacing-xxs) 0;
 }
 
 .register-header p {
   color: var(--color-text-muted);
   margin: 0;
-  font-size: var(--font-md);
+  font-size: var(--font-sm);
 }
 
 /* =========================================
@@ -121,12 +116,12 @@
    BUTTON
    ========================================= */
 .register-button {
-  padding: var(--spacing-md);
-  background: var(--gradient-brand);
+  padding: 0.85rem var(--spacing-md);
+  background: var(--color-brand-primary);
   border: none;
-  border-radius: var(--radius-lg);
-  color: var(--color-text-primary);
-  font-size: var(--font-lg);
+  border-radius: var(--radius-md);
+  color: var(--color-bg-base);
+  font-size: var(--font-base);
   font-weight: var(--font-semibold);
   cursor: pointer;
   transition: var(--transition-all);
@@ -134,12 +129,7 @@
 }
 
 .register-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
-}
-
-.register-button:active:not(:disabled) {
-  transform: translateY(0);
+  background: var(--color-brand-primary-light);
 }
 
 .register-button:disabled {

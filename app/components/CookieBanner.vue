@@ -41,11 +41,10 @@ const dismiss = () => {
   left: var(--spacing-lg);
   z-index: var(--z-modal);
   width: 360px;
-  background: var(--bg-glass-dark);
-  backdrop-filter: blur(12px);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-2xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
   padding: var(--spacing-lg);
 }
 
@@ -86,33 +85,29 @@ const dismiss = () => {
 }
 
 .cookie-accept-btn {
-  padding: var(--spacing-sm) var(--spacing-lg);
+  padding: var(--spacing-xs) var(--spacing-lg);
   border-radius: var(--radius-md);
   font-size: var(--font-sm);
   font-weight: var(--font-semibold);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: var(--transition-all);
   border: none;
-  background: var(--gradient-primary);
+  background: var(--color-brand-primary);
   color: var(--color-bg-base);
 }
 
 .cookie-accept-btn:hover {
-  background: var(--gradient-primary-hover);
-  box-shadow: var(--shadow-hover-brand);
+  background: var(--color-brand-primary-light);
 }
 
-.cookie-banner-enter-active {
-  transition: transform 0.4s ease, opacity 0.4s ease;
-}
-
+.cookie-banner-enter-active,
 .cookie-banner-leave-active {
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
 .cookie-banner-enter-from,
 .cookie-banner-leave-to {
-  transform: translateY(30px);
+  transform: translateY(10px);
   opacity: 0;
 }
 

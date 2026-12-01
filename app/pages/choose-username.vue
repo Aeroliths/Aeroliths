@@ -57,11 +57,15 @@ if (!data.value?.pending) {
   await navigateTo(localePath('/login'))
 }
 
-const pendingEmail = computed(() => data.value?.email ?? '')
-const pendingProvider = computed(() => data.value?.provider ?? '')
+// The endpoint answers with either a bare { pending: false } or the full
+// session, so read the details through the discriminant rather than assuming
+// the fields are there.
+const session = computed(() => (data.value?.pending ? data.value : null))
+const pendingEmail = computed(() => session.value?.email ?? '')
+const pendingProvider = computed(() => session.value?.provider ?? '')
 const providerLabel = computed(() => (pendingProvider.value === 'discord' ? 'Discord' : ''))
 
-const username = ref(data.value?.suggestedUsername ?? '')
+const username = ref(data.value?.pending ? data.value.suggestedUsername : '')
 const errorMessage = ref('')
 const isSubmitting = ref(false)
 
@@ -99,7 +103,7 @@ useSeoMeta({
 
 <style scoped>
 .username-page {
-  min-height: 100vh;
+  min-height: calc(100vh - 140px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,38 +112,33 @@ useSeoMeta({
 
 .username-container {
   width: 100%;
-  max-width: 450px;
+  max-width: 440px;
 }
 
 .username-card {
-  background: var(--bg-glass-light);
-  backdrop-filter: blur(10px);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-2xl);
-  padding: var(--spacing-3xl) var(--spacing-2xl);
-  box-shadow: var(--shadow-2xl);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow-md);
 }
 
 .username-header {
-  text-align: center;
+  text-align: left;
   margin-bottom: var(--spacing-xl);
 }
 
 .username-header h1 {
-  font-size: var(--font-4xl);
-  font-weight: var(--font-bold);
+  font-size: 1.65rem;
+  font-weight: 700;
   color: var(--color-text-primary);
-  margin: 0 0 var(--spacing-xs) 0;
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  margin: 0 0 var(--spacing-xxs) 0;
 }
 
 .username-header p {
   color: var(--color-text-muted);
   margin: 0;
-  font-size: var(--font-md);
+  font-size: var(--font-sm);
 }
 
 .username-form {
@@ -193,20 +192,19 @@ useSeoMeta({
 }
 
 .username-button {
-  padding: var(--spacing-md);
-  background: var(--gradient-brand);
+  padding: 0.85rem var(--spacing-md);
+  background: var(--color-brand-primary);
   border: none;
-  border-radius: var(--radius-lg);
-  color: var(--color-text-primary);
-  font-size: var(--font-lg);
+  border-radius: var(--radius-md);
+  color: var(--color-bg-base);
+  font-size: var(--font-base);
   font-weight: var(--font-semibold);
   cursor: pointer;
   transition: var(--transition-all);
 }
 
 .username-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
+  background: var(--color-brand-primary-light);
 }
 
 .username-button:disabled {

@@ -1,10 +1,8 @@
 <template>
   <div class="news-page">
     <section class="news-hero">
-      <span class="news-hero__tag">{{ $t('news.tag') }}</span>
-      <h1 class="news-hero__title">
-        <span class="news-hero__gradient">{{ $t('news.heroTitle') }}</span>
-      </h1>
+      <p class="news-hero__kicker">{{ $t('news.tag') }}</p>
+      <h1 class="news-hero__title">{{ $t('news.heroTitle') }}</h1>
       <p class="news-hero__desc">{{ $t('news.heroDesc') }}</p>
     </section>
 
@@ -20,15 +18,17 @@
           :to="`/news/${item.slug}`"
           class="news-card"
         >
-          <div class="news-card__cover">
-            <img :src="item.coverImage || '/placeholder-background.jpg'" :alt="item.title" />
-            <div class="news-card__cover-overlay" />
+          <div v-if="item.coverImage" class="news-card__cover">
+            <img :src="item.coverImage" :alt="item.title" />
           </div>
           <div class="news-card__body">
             <p class="news-card__date">{{ formatDate(item.publishedAt) }}</p>
             <h2 class="news-card__title">{{ item.title }}</h2>
             <p v-if="item.excerpt" class="news-card__excerpt">{{ item.excerpt }}</p>
-            <span class="news-card__cta">{{ $t('news.readMore') }}</span>
+            <span class="news-card__cta">
+              <span>{{ $t('news.readMore') }}</span>
+              <Papicon name="arrow-right" :size="14" />
+            </span>
           </div>
         </NuxtLinkLocale>
       </div>
@@ -37,6 +37,8 @@
 </template>
 
 <script setup lang="ts">
+import Papicon from '~/components/Papicon.vue'
+
 type NewsListItem = {
   id: string
   title: string
@@ -68,7 +70,7 @@ const formatDate = (iso: string | null) => {
 
 <style scoped>
 .news-page {
-  max-width: 1100px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 var(--spacing-xl);
 }
@@ -77,47 +79,35 @@ const formatDate = (iso: string | null) => {
    HERO
    ========================================= */
 .news-hero {
-  position: relative;
-  text-align: center;
-  padding: var(--spacing-4xl) 0 var(--spacing-3xl);
+  text-align: left;
+  padding: var(--spacing-2xl) 0 var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-border-light);
 }
 
-.news-hero__tag {
-  display: inline-block;
-  padding: 6px 18px;
-  border-radius: var(--radius-full);
-  background: rgba(122, 184, 212, 0.1);
-  border: 1px solid var(--color-border-brand-light);
+.news-hero__kicker {
+  margin: 0 0 var(--spacing-xs);
   color: var(--color-brand-primary);
-  font-size: var(--font-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
   font-weight: var(--font-semibold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-bottom: var(--spacing-lg);
 }
 
 .news-hero__title {
-  font-size: clamp(2.5rem, 7vw, 4.5rem);
-  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
   color: var(--color-text-primary);
   line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: 0 0 var(--spacing-md);
-}
-
-.news-hero__gradient {
-  background: linear-gradient(135deg, var(--color-brand-primary), #5898b8, #d4a76a);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  letter-spacing: -0.03em;
+  margin: 0 0 var(--spacing-xs);
 }
 
 .news-hero__desc {
-  font-size: var(--font-xl);
+  font-size: var(--font-base);
   color: var(--color-text-muted);
   line-height: var(--line-height-relaxed);
-  max-width: 640px;
-  margin: 0 auto;
+  max-width: 600px;
+  margin: 0;
 }
 
 /* =========================================
@@ -125,12 +115,12 @@ const formatDate = (iso: string | null) => {
    ========================================= */
 .news-state {
   text-align: center;
-  padding: var(--spacing-4xl) var(--spacing-xl);
+  padding: var(--spacing-3xl) var(--spacing-xl);
   color: var(--color-text-muted);
-  background: var(--bg-glass-lighter);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-2xl);
-  font-size: var(--font-lg);
+  border-radius: var(--radius-xl);
+  font-size: var(--font-base);
 }
 
 .news-state--error {
@@ -143,7 +133,7 @@ const formatDate = (iso: string | null) => {
    GRID + CARDS
    ========================================= */
 .news-list-wrapper {
-  padding-bottom: var(--spacing-4xl);
+  padding-bottom: var(--spacing-3xl);
 }
 
 .news-grid {
@@ -155,20 +145,18 @@ const formatDate = (iso: string | null) => {
 .news-card {
   display: flex;
   flex-direction: column;
-  background: var(--bg-glass-lighter);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-lighter);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transition: all 0.25s ease;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .news-card:hover {
-  background: var(--bg-glass-light);
-  border-color: var(--color-border-brand-light);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-brand);
 }
 
 .news-card__cover {
@@ -176,6 +164,7 @@ const formatDate = (iso: string | null) => {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--color-bg-dark);
+  border-bottom: 1px solid var(--color-border-lighter);
 }
 
 .news-card__cover img {
@@ -183,22 +172,10 @@ const formatDate = (iso: string | null) => {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
-}
-
-.news-card__cover-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(19, 21, 28, 0.55));
-  pointer-events: none;
-}
-
-.news-card:hover .news-card__cover img {
-  transform: scale(1.05);
 }
 
 .news-card__body {
-  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-xl);
+  padding: var(--spacing-lg);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
@@ -207,16 +184,15 @@ const formatDate = (iso: string | null) => {
 
 .news-card__date {
   margin: 0;
+  font-family: var(--font-mono);
   font-size: var(--font-xs);
-  color: var(--color-brand-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: var(--font-semibold);
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
 }
 
 .news-card__title {
   margin: var(--spacing-xxs) 0 var(--spacing-xs);
-  font-size: var(--font-2xl);
+  font-size: var(--font-xl);
   font-weight: var(--font-semibold);
   color: var(--color-text-primary);
   line-height: 1.3;
@@ -234,11 +210,14 @@ const formatDate = (iso: string | null) => {
 }
 
 .news-card__cta {
-  margin-top: var(--spacing-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: var(--spacing-md);
   font-size: var(--font-sm);
-  color: var(--color-brand-primary);
+  color: var(--color-brand-primary-light);
   font-weight: var(--font-semibold);
-  letter-spacing: 0.02em;
 }
 
 /* =========================================
@@ -250,7 +229,7 @@ const formatDate = (iso: string | null) => {
   }
 
   .news-hero {
-    padding: var(--spacing-3xl) 0 var(--spacing-xl);
+    padding: var(--spacing-xl) 0 var(--spacing-lg);
   }
 }
 </style>

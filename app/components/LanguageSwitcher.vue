@@ -1,5 +1,5 @@
 <template>
-  <div class="language-switcher">
+  <div class="language-switcher" role="group" aria-label="Language">
     <button
       v-for="code in availableLocaleCodes"
       :key="code"
@@ -22,13 +22,11 @@ const availableLocaleCodes = computed(() => locales.value.map((l) => (typeof l =
 
 async function selectLocale(code: string) {
   if (code === locale.value) return
-  await navigateTo(switchLocalePath(code))
+  await navigateTo(switchLocalePath(code as typeof locale.value))
   if (isAuthenticated.value && user.value) {
     try {
       await $fetch(`/api/users/${user.value.id}`, { method: 'PATCH', body: { locale: code } })
     } catch (err) {
-      // Non-critical: the routing cookie already reflects the new locale for
-      // this session; DB sync can be retried the next time the user switches.
       console.error('Failed to persist locale preference:', err)
     }
   }
@@ -37,21 +35,23 @@ async function selectLocale(code: string) {
 
 <style scoped>
 .language-switcher {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: 2px;
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-md);
   padding: 2px;
 }
 
 .language-switcher-option {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-sm);
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-xs);
+  font-size: var(--font-xs);
   font-weight: var(--font-semibold);
-  color: var(--color-text-secondary);
-  transition: all var(--transition-fast);
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
   background: none;
   border: none;
   cursor: pointer;
@@ -63,7 +63,7 @@ async function selectLocale(code: string) {
 }
 
 .language-switcher-option--active {
-  background: var(--gradient-primary);
+  background: var(--color-brand-primary);
   color: var(--color-bg-base);
 }
 </style>

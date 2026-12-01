@@ -121,8 +121,7 @@ const submit = async () => {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
+  background: var(--overlay-base);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -133,7 +132,7 @@ const submit = async () => {
 .report-modal {
   background: var(--color-bg-primary);
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   padding: var(--spacing-xl);
   max-width: 480px;
   width: 100%;

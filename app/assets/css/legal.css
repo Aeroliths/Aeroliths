@@ -8,22 +8,22 @@
 }
 
 .legal-container {
-  max-width: 900px;
+  max-width: var(--container-narrow);
   margin: 0 auto;
-  background: var(--bg-glass-card);
-  border: 2px solid var(--color-border-brand);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
   border-radius: var(--radius-xl);
-  padding: var(--spacing-3xl);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  padding: var(--spacing-2xl) var(--spacing-3xl);
 }
 
 .legal-title {
-  font-size: var(--font-6xl);
-  font-weight: var(--font-bold);
-  color: var(--color-brand-primary);
-  text-align: center;
-  margin-bottom: var(--spacing-3xl);
-  text-shadow: var(--shadow-text-lg);
+  font-size: clamp(1.85rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: left;
+  margin-bottom: var(--spacing-2xl);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 /* =========================================
@@ -112,7 +112,6 @@
 
 .discord-link:hover {
   background: var(--color-border-brand-light);
-  transform: translateY(-1px);
 }
 
 /* =========================================
@@ -120,9 +119,9 @@
    ========================================= */
 .legal-footer {
   margin-top: var(--spacing-3xl);
-  text-align: center;
+  text-align: left;
   padding-top: var(--spacing-xl);
-  border-top: 2px solid var(--color-border-brand);
+  border-top: 1px solid var(--color-border-light);
 }
 
 .back-link {
@@ -131,25 +130,21 @@
 }
 
 .back-button {
-  background: var(--gradient-primary);
-  color: var(--color-text-primary);
-  font-size: var(--font-xl);
+  background: var(--color-brand-primary);
+  color: var(--color-bg-base);
+  font-size: var(--font-sm);
   font-weight: var(--font-semibold);
-  padding: var(--spacing-md) var(--spacing-2xl);
-  border: 2px solid var(--color-brand-primary);
-  border-radius: var(--radius-lg);
+  padding: 0.72rem var(--spacing-xl);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: var(--transition-all);
-  box-shadow: 0 4px 12px rgba(122, 184, 212, 0.3);
   display: inline-block;
   text-decoration: none;
 }
 
 .back-button:hover {
-  background: var(--gradient-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover-brand);
-  border-color: var(--color-brand-primary-light);
+  background: var(--color-brand-primary-light);
 }
 
 .back-button:active {

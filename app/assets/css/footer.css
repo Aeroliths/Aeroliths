@@ -5,16 +5,12 @@
 .footer {
   margin-top: auto;
   background-color: var(--color-bg-dark);
+  border-top: 1px solid var(--color-border-lighter);
   position: relative;
 }
 
-.footer-glow {
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, var(--color-brand-primary) 50%, transparent 100%);
-}
-
 .footer-container {
-  max-width: 960px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: var(--spacing-3xl) var(--spacing-xl) var(--spacing-lg);
 }
@@ -22,17 +18,12 @@
 /* =========================================
    CONTENT
    ========================================= */
-
 .footer-content {
   display: flex;
   justify-content: space-between;
   gap: var(--spacing-3xl);
   padding-bottom: var(--spacing-2xl);
 }
-
-/* =========================================
-   INFO (LEFT)
-   ========================================= */
 
 .footer-info {
   display: flex;
@@ -41,95 +32,88 @@
 }
 
 .footer-brand {
+  font-family: var(--font-display);
   font-size: var(--font-2xl);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-brand-primary);
   text-decoration: none;
-  letter-spacing: -0.02em;
-  transition: opacity var(--transition-fast);
+  letter-spacing: -0.03em;
+  width: fit-content;
+  transition: color var(--transition-fast);
 }
 
 .footer-brand:hover {
-  opacity: 0.8;
+  color: var(--color-brand-primary-light);
 }
 
 .footer-desc {
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
   font-size: var(--font-sm);
   line-height: var(--line-height-relaxed);
-  max-width: 320px;
+  max-width: 340px;
 }
 
 /* =========================================
-   COUNTERS
+   COUNTERS (architectural ledger row)
    ========================================= */
-
 .footer-counters {
   display: flex;
-  gap: var(--spacing-xl);
+  flex-wrap: wrap;
+  align-items: stretch;
   margin-top: var(--spacing-xs);
+  border-top: 1px solid var(--color-border-lighter);
+  padding-top: var(--spacing-md);
 }
 
 .footer-counter {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  position: relative;
+  align-items: flex-start;
+  padding-right: var(--spacing-lg);
+  margin-right: var(--spacing-lg);
+  border-right: 1px solid var(--color-border-lighter);
+}
+
+.footer-counter:last-child {
+  border-right: none;
+  padding-right: 0;
+  margin-right: 0;
 }
 
 .footer-counter-value {
-  font-size: var(--font-3xl);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
 .footer-counter-label {
   font-size: var(--font-xs);
   color: var(--color-text-subtle);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-top: var(--spacing-xxs);
-}
-
-.footer-counter--dev {
-  opacity: 0.4;
-}
-
-.footer-counter-badge {
-  position: absolute;
-  top: -6px;
-  right: -20px;
-  font-size: 9px;
-  font-weight: var(--font-bold);
-  color: var(--color-brand-primary);
-  background: rgba(122, 184, 212, 0.12);
-  border: 1px solid rgba(122, 184, 212, 0.25);
-  padding: 1px 5px;
-  border-radius: var(--radius-full);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  margin-top: 3px;
 }
 
 /* =========================================
-   LINK GROUPS (RIGHT)
+   LINK GROUPS
    ========================================= */
-
 .footer-groups {
   display: flex;
-  gap: 5rem;
+  gap: 4.5rem;
 }
 
 .footer-group {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: 0.55rem;
 }
 
 .footer-group-label {
-  font-size: var(--font-sm);
-  font-weight: var(--font-semibold);
+  font-family: var(--font-display);
+  font-size: var(--font-xs);
+  font-weight: var(--font-bold);
   color: var(--color-text-primary);
   margin-bottom: var(--spacing-xxs);
 }
@@ -142,41 +126,41 @@
 }
 
 .footer-group a:hover {
-  color: var(--color-brand-primary);
+  color: var(--color-brand-primary-light);
 }
 
 /* =========================================
    BOTTOM
    ========================================= */
-
 .footer-bottom {
-  border-top: 1px solid var(--color-border-light);
+  border-top: 1px solid var(--color-border-lighter);
   padding-top: var(--spacing-lg);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
 }
 
 .footer-bottom p {
   margin: 0;
   font-size: var(--font-xs);
-  color: var(--color-text-placeholder);
+  color: var(--color-text-subtle);
 }
 
 .footer-bottom a {
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 .footer-bottom a:hover {
-  color: var(--color-brand-primary);
+  color: var(--color-brand-primary-light);
 }
 
 /* =========================================
    RESPONSIVE
    ========================================= */
-
 @media (max-width: 768px) {
   .footer-container {
     padding: var(--spacing-2xl) var(--spacing-md) var(--spacing-md);
@@ -184,14 +168,15 @@
 
   .footer-content {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--spacing-2xl);
     padding-bottom: var(--spacing-xl);
-    text-align: center;
+    text-align: left;
   }
 
   .footer-info {
-    align-items: center;
+    align-items: flex-start;
+    width: 100%;
   }
 
   .footer-desc {
@@ -199,31 +184,37 @@
   }
 
   .footer-counters {
-    justify-content: center;
+    width: 100%;
   }
 
   .footer-groups {
     gap: var(--spacing-3xl);
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
   }
 
   .footer-group {
-    align-items: center;
+    align-items: flex-start;
   }
 
   .footer-bottom {
     flex-direction: column;
-    gap: var(--spacing-xxs);
-    text-align: center;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+    text-align: left;
   }
 }
 
 @media (max-width: 480px) {
   .footer-counters {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-lg);
-    justify-items: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+    width: 100%;
+  }
+
+  .footer-counter {
+    padding-right: var(--spacing-sm);
+    margin-right: 0;
   }
 }

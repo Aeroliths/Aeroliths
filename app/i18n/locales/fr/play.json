@@ -7,7 +7,22 @@
       "deckBuilderTitle": "Constructeur de deck",
       "deckBuilderDesc": "Gérez votre collection et votre deck",
       "localMatchTitle": "Partie locale",
-      "localMatchDesc": "Affrontez un ami en 1 contre 1 en local"
+      "localMatchDesc": "Affrontez un ami en 1 contre 1 en local",
+      "botMatchTitle": "Contre le bot",
+      "botMatchDesc": "Jouez en solo contre trois niveaux de difficulté",
+      "level": "Niveau {level}",
+      "xpTotal": "{xp} XP",
+      "xpToNext": "{xp} XP avant le niveau suivant",
+      "maxLevel": "Niveau maximal atteint",
+      "chestsTitle": "Coffres",
+      "chestsDesc": "Ouvrez ce que vos niveaux vous ont rapporté"
+    },
+    "chests": {
+      "loading": "Chargement de vos coffres...",
+      "empty": "Aucun coffre pour l'instant. Montez de niveau pour en gagner.",
+      "held": "{count} en réserve",
+      "open": "Ouvrir",
+      "drew": "Vous avez obtenu {name}"
     },
     "board": {
       "hand": "main",
@@ -21,7 +36,10 @@
       "elementPrefix": "Élément : ",
       "same": "Identique !",
       "plus": "Plus !",
-      "combo": "Combo !"
+      "combo": "Combo !",
+      "emptyCell": "vide",
+      "resultDraw": "Match nul",
+      "resultWins": "gagne"
     },
     "stone": {
       "none": "Aucun",
@@ -50,6 +68,18 @@
       "handRuleChaos": "Chaos",
       "firstPlayer": "Premier joueur",
       "firstPlayerRandom": "Aléatoire",
+      "collectionShort": "Votre collection ne peut pas remplir une main de {needed} pierres pour cette taille de plateau. Gagnez des parties pour en obtenir davantage.",
+      "owned": "x{count}",
+      "botPlayer": "Bot",
+      "botDifficulty": "Difficulté du bot",
+      "botEasy": "Facile",
+      "botMedium": "Moyen",
+      "botHard": "Difficile",
+      "botThinking": "Le bot réfléchit",
+      "xpAwarded": "+{xp} XP",
+      "xpCapped": "Limite d'XP quotidienne atteinte",
+      "level": "Niveau {level}",
+      "levelUp": "Niveau {level} atteint",
       "turnTimer": "Minuteur de tour",
       "turnTimerOff": "Désactivé",
       "handModeRandom": "Aléatoire",

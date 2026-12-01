@@ -7,7 +7,22 @@
       "deckBuilderTitle": "Deck Builder",
       "deckBuilderDesc": "Manage your collection and deck",
       "localMatchTitle": "Local Match",
-      "localMatchDesc": "Take on a friend in a local 1v1"
+      "localMatchDesc": "Take on a friend in a local 1v1",
+      "botMatchTitle": "Vs Bot",
+      "botMatchDesc": "Play solo against three difficulty levels",
+      "level": "Level {level}",
+      "xpTotal": "{xp} XP",
+      "xpToNext": "{xp} XP to the next level",
+      "maxLevel": "Highest level reached",
+      "chestsTitle": "Chests",
+      "chestsDesc": "Open what your levels earned you"
+    },
+    "chests": {
+      "loading": "Loading your chests...",
+      "empty": "No chest yet. Level up to earn some.",
+      "held": "{count} held",
+      "open": "Open",
+      "drew": "You got {name}"
     },
     "board": {
       "hand": "hand",
@@ -21,7 +36,10 @@
       "elementPrefix": "Element: ",
       "same": "Same!",
       "plus": "Plus!",
-      "combo": "Combo!"
+      "combo": "Combo!",
+      "emptyCell": "empty",
+      "resultDraw": "Draw",
+      "resultWins": "wins"
     },
     "stone": {
       "none": "None",
@@ -50,6 +68,18 @@
       "handRuleChaos": "Chaos",
       "firstPlayer": "First player",
       "firstPlayerRandom": "Random",
+      "collectionShort": "Your collection cannot fill a hand of {needed} stones for this board size. Win matches to collect more.",
+      "owned": "x{count}",
+      "botPlayer": "Bot",
+      "botDifficulty": "Bot difficulty",
+      "botEasy": "Easy",
+      "botMedium": "Medium",
+      "botHard": "Hard",
+      "botThinking": "The bot is thinking",
+      "xpAwarded": "+{xp} XP",
+      "xpCapped": "Daily XP limit reached",
+      "level": "Level {level}",
+      "levelUp": "Level {level} reached",
       "turnTimer": "Turn timer",
       "turnTimerOff": "Off",
       "handModeRandom": "Random",

@@ -3,7 +3,7 @@
     <!-- Open hands: the opponent's hand, face-up and read-only -->
     <div v-if="state.openHands && !readonly && state.status === 'playing'" class="open-hand">
       <span class="open-hand-label">{{ opponentLabel }} {{ $t('play.board.hand') }}</span>
-      <div class="open-hand-cards">
+      <div class="open-hand-cards" :class="`size-${state.size}`">
         <div
           v-for="(stone, i) in state.hands[opponent]"
           :key="stone.id + '-' + i"
@@ -44,10 +44,17 @@
       </div>
     </div>
 
+    <!-- Spoken status. Visually redundant with the bar above, but the bar is a
+         set of coloured dots and numbers that a screen reader cannot narrate. -->
+    <p class="sr-only" aria-live="polite">{{ spokenStatus }}</p>
+
     <!-- Board grid -->
     <div
       class="grid"
-      :style="{ gridTemplateColumns: `repeat(${state.size}, 1fr)` }"
+      :style="{
+        gridTemplateColumns: `repeat(${state.size}, minmax(0, 1fr))`,
+        gridTemplateRows: `repeat(${state.size}, minmax(0, 1fr))`,
+      }"
     >
       <template v-for="(row, y) in state.board" :key="y">
         <button
@@ -65,9 +72,8 @@
           ]"
           :data-cx="x"
           :data-cy="y"
-          :title="captureInfo && captureInfo[`${x}-${y}`]
-            ? `${t('play.board.capturedBy')}${captureInfo[`${x}-${y}`].by === 'A' ? t('play.board.player1') : t('play.board.player2')} (${captureInfo[`${x}-${y}`].type})`
-            : undefined"
+          :title="capturedTitle(x, y)"
+          :aria-label="cellLabel(x, y, cell)"
           :disabled="!!cell || !canPlace || state.status === 'finished'"
           @mouseenter="showPreview(x, y)"
           @mouseleave="clearPreview"
@@ -88,10 +94,10 @@
           </span>
           <GameStone v-if="cell" :stone="cell.stone" :owner="cell.owner" />
           <span
-            v-if="edgeBadges[`${x}-${y}`] && edgeBadges[`${x}-${y}`].delta !== 0"
+            v-if="badgeAt(x, y)?.delta"
             class="elem-badge"
-            :class="[`edge-${edgeBadges[`${x}-${y}`].edge}`, edgeBadges[`${x}-${y}`].delta > 0 ? 'pos' : 'neg']"
-          >{{ edgeBadges[`${x}-${y}`].delta > 0 ? '+1' : '-1' }}</span>
+            :class="[`edge-${badgeAt(x, y)?.edge}`, (badgeAt(x, y)?.delta ?? 0) > 0 ? 'pos' : 'neg']"
+          >{{ (badgeAt(x, y)?.delta ?? 0) > 0 ? '+1' : '-1' }}</span>
         </button>
       </template>
     </div>
@@ -103,7 +109,7 @@
     <!-- Current player's hand -->
     <div v-if="state.status === 'playing' && !readonly" class="hand">
       <div class="hand-label">{{ state.current === 'A' ? $t('play.board.player1') : $t('play.board.player2') }} {{ $t('play.board.hand') }}</div>
-      <div class="hand-cards">
+      <div class="hand-cards" :class="`size-${state.size}`">
         <button
           v-for="(stone, i) in state.hands[state.current]"
           :key="stone.id + '-' + i"
@@ -114,6 +120,7 @@
           ]"
           :disabled="!isPlayable(i)"
           @pointerdown="onPointerDown($event, i)"
+          @click="selectFromKeyboard(i)"
           @dragstart.prevent
         >
           <GameStone :stone="stone" :owner="state.current" />
@@ -141,7 +148,7 @@
 import { computed, ref, watch, onBeforeUnmount } from 'vue'
 import GameStone from './GameStone.vue'
 import { getScore, previewCaptures } from '~/game/engine/match'
-import type { CaptureEvent, MatchState, Stone } from '~/game/engine/types'
+import type { CaptureEvent, Cell, MatchState, Stone } from '~/game/engine/types'
 
 const props = defineProps<{
   state: MatchState
@@ -175,6 +182,37 @@ function isPlayable(i: number): boolean {
   if (props.state.handRule === 'chaos') return props.forcedHandIndex == null || i === props.forcedHandIndex
   return true
 }
+
+/** Tooltip describing who captured a cell, or undefined when it was not. */
+function capturedTitle(x: number, y: number): string | undefined {
+  const info = props.captureInfo?.[`${x}-${y}`]
+  if (!info) return undefined
+  const by = info.by === 'A' ? t('play.board.player1') : t('play.board.player2')
+  return `${t('play.board.capturedBy')}${by} (${info.type})`
+}
+
+/** Keyboard activation: a button reached with Enter fires click and nothing else. */
+function selectFromKeyboard(index: number) {
+  if (!isPlayable(index)) return
+  emit('selectHand', index)
+}
+
+/** What a screen reader should hear for a cell, since the board is a colour grid. */
+function cellLabel(x: number, y: number, cell: Cell): string {
+  const position = `${x + 1}, ${y + 1}`
+  if (!cell) return `${position} ${t('play.board.emptyCell')}`
+  const owner = cell.owner === 'A' ? t('play.board.player1') : t('play.board.player2')
+  return `${position} ${cell.stone.name ?? ''} ${owner}`.trim()
+}
+
+/** Turn, then result: the one line worth speaking as the match moves. */
+const spokenStatus = computed(() => {
+  const player = props.state.current === 'A' ? t('play.board.player1') : t('play.board.player2')
+  if (props.state.status === 'playing') return `${player} ${t('play.board.toPlay')}`
+  if (props.state.winner === 'draw') return t('play.board.resultDraw')
+  const winner = props.state.winner === 'A' ? t('play.board.player1') : t('play.board.player2')
+  return `${winner} ${t('play.board.resultWins')}`
+})
 
 /* ---------- Open hands: show the opponent's hand face-up ---------- */
 
@@ -320,6 +358,11 @@ watch(
 const captureLabel = ref('')
 const edgeBadges = ref<Record<string, { edge: string; delta: number }>>({})
 
+/** The transient element badge on a cell, or undefined when it has none. */
+function badgeAt(x: number, y: number) {
+  return edgeBadges.value[`${x}-${y}`]
+}
+
 const emptyCells = computed(() =>
   props.state.board.reduce((n, row) => n + row.filter((c) => c === null).length, 0)
 )
@@ -356,6 +399,9 @@ watch(
   flex-direction: column;
   gap: 1.25rem;
   align-items: center;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
 }
 
 /* ---- Status bar ---- */
@@ -364,34 +410,35 @@ watch(
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 520px;
-  gap: 1rem;
+  min-height: 46px;
+  gap: 0.75rem;
 }
 
 .score {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.5rem;
-  padding: 0.5rem 0.9rem;
-  border-radius: 999px;
-  background: var(--bg-glass-light);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-border-light);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .score.active {
-  border-color: var(--color-primary, #6366f1);
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+  border-color: var(--color-brand-primary);
+  box-shadow: var(--shadow-focus);
 }
 
 .player-dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
 }
 
-.dot-a { background: var(--owner-a, #3b82f6); }
-.dot-b { background: var(--owner-b, #ef4444); }
+.dot-a { background: var(--owner-a); }
+.dot-b { background: var(--owner-b); }
 
 .player-label {
   font-size: var(--font-sm);
@@ -401,6 +448,7 @@ watch(
 .score-value {
   font-size: var(--font-xl);
   font-weight: var(--font-bold);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
   min-width: 1.2ch;
   text-align: center;
@@ -408,6 +456,12 @@ watch(
 
 .status-center {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem 0.45rem;
   text-align: center;
 }
 
@@ -415,12 +469,13 @@ watch(
   font-size: var(--font-base);
   color: var(--color-text-primary);
   font-weight: var(--font-semibold);
+  white-space: nowrap;
 }
 
 .result {
   font-size: var(--font-xl);
   font-weight: var(--font-bold);
-  color: var(--color-primary, #6366f1);
+  color: var(--color-brand-primary);
 }
 
 /* ---- Grid ---- */
@@ -435,23 +490,25 @@ watch(
 
 .cell {
   position: relative;
-  aspect-ratio: 1;
+  width: 100%;
+  height: 100%;
   min-width: 0;
   min-height: 0;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
-  background: var(--bg-glass-light);
+  border: 1.5px solid var(--color-border-light);
+  background: var(--color-bg-darker);
   padding: 0;
   cursor: default;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 /* The Lithos fills the cell but is taken out of flow, so its image size can
    never feed back into the cell/row height. This keeps every cell an exact
-   square (from aspect-ratio) whether or not it holds a stone — the board
+   square (from aspect-ratio) whether or not it holds a stone - the board
    stays the same size before and after a Lithos is placed. */
 .cell > * {
   position: absolute;
@@ -460,20 +517,21 @@ watch(
 
 .cell.placeable {
   cursor: pointer;
-  border-style: dashed;
-  border-color: var(--color-primary, #6366f1);
+  border-color: var(--color-border-brand);
+  background: rgba(107, 150, 173, 0.07);
 }
 
 .cell.placeable:hover {
-  background: rgba(99, 102, 241, 0.12);
+  border-color: var(--color-brand-primary-light);
+  background: rgba(107, 150, 173, 0.15);
 }
 
 .cell.preview-capture {
-  box-shadow: inset 0 0 0 2px #22c55e, 0 0 12px rgba(34, 197, 94, 0.45);
+  box-shadow: inset 0 0 0 2px var(--color-success);
 }
 
 .cell.last-move {
-  box-shadow: inset 0 0 0 2px var(--color-primary, #6366f1);
+  box-shadow: inset 0 0 0 2px var(--color-brand-primary);
 }
 
 .cell-element {
@@ -492,8 +550,7 @@ watch(
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--color-primary, #6366f1);
-  box-shadow: 0 0 6px rgba(99, 102, 241, 0.8);
+  background: var(--color-brand-primary);
 }
 
 /* Ephemeral element bonus badge on the contested edge of a captured cell. */
@@ -507,8 +564,8 @@ watch(
   pointer-events: none;
   animation: badge-fade 0.7s ease forwards;
 }
-.elem-badge.pos { color: #22c55e; }
-.elem-badge.neg { color: #ef4444; }
+.elem-badge.pos { color: var(--color-success-light); }
+.elem-badge.neg { color: var(--color-error-light); }
 .elem-badge.edge-up { top: 2px; left: 50%; transform: translateX(-50%); }
 .elem-badge.edge-down { bottom: 2px; left: 50%; transform: translateX(-50%); }
 .elem-badge.edge-left { left: 2px; top: 50%; transform: translateY(-50%); }
@@ -526,9 +583,9 @@ watch(
   top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: var(--font-2xl, 1.6rem);
+  font-size: var(--font-2xl);
   font-weight: var(--font-bold);
-  color: var(--color-primary, #6366f1);
+  color: var(--color-brand-primary-light);
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   pointer-events: none;
   z-index: 2;
@@ -537,23 +594,34 @@ watch(
 .cap-label-enter-from, .cap-label-leave-to { opacity: 0; transform: translate(-50%, -30%); }
 
 .final-move {
-  color: var(--owner-b, #ef4444);
+  color: var(--owner-b);
   font-weight: var(--font-semibold);
   margin-left: 0.5rem;
 }
 
 .turn-timer { margin-left: 0.5rem; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
-.turn-timer.low { color: var(--owner-b, #ef4444); font-weight: var(--font-bold); }
+.turn-timer.low { color: var(--owner-b); font-weight: var(--font-bold); }
 
-.sd-round { display: block; font-size: var(--font-sm); color: var(--owner-b, #ef4444); font-weight: var(--font-semibold); }
+.sd-round { display: block; font-size: var(--font-sm); color: var(--owner-b); font-weight: var(--font-semibold); }
 
-.owner-A { border-color: var(--owner-a, #3b82f6); }
-.owner-B { border-color: var(--owner-b, #ef4444); }
+.owner-A { border-color: var(--owner-a); }
+.owner-B { border-color: var(--owner-b); }
 
 /* ---- Open hands: opponent's hand, face-up and read-only ---- */
 .open-hand { width: 100%; max-width: 520px; }
 .open-hand-label { font-size: var(--font-sm); color: var(--color-text-muted); margin-bottom: 0.4rem; display: block; }
-.open-hand-cards { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.open-hand-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 56px;
+  align-content: flex-start;
+  align-items: flex-start;
+}
+.open-hand-cards.size-4,
+.open-hand-cards.size-5 {
+  min-height: calc(56px * 2 + 0.5rem);
+}
 .open-card {
   width: 56px;
   height: 56px;
@@ -562,8 +630,8 @@ watch(
   background: var(--bg-glass-medium);
   pointer-events: none;
 }
-.open-card.owner-A { border-color: var(--owner-a, #3b82f6); }
-.open-card.owner-B { border-color: var(--owner-b, #ef4444); }
+.open-card.owner-A { border-color: var(--owner-a); }
+.open-card.owner-B { border-color: var(--owner-b); }
 
 /* Capture: the Lithos flips over to its new owner with a glow. */
 .cell.capturing {
@@ -572,9 +640,9 @@ watch(
 }
 
 @keyframes lithos-captured {
-  0% { transform: rotateY(0deg) scale(1); box-shadow: none; }
-  50% { transform: rotateY(180deg) scale(1.14); box-shadow: 0 0 22px rgba(99, 102, 241, 0.75); }
-  100% { transform: rotateY(360deg) scale(1); box-shadow: none; }
+  0% { transform: rotateY(0deg) scale(1); }
+  50% { transform: rotateY(180deg) scale(1.1); }
+  100% { transform: rotateY(360deg) scale(1); }
 }
 
 /* ---- Hand ---- */
@@ -593,6 +661,15 @@ watch(
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+  min-height: 76px;
+  align-content: flex-start;
+  align-items: flex-start;
+}
+.hand-cards.size-4 {
+  min-height: calc(76px * 2 + 0.6rem);
+}
+.hand-cards.size-5 {
+  min-height: calc(76px * 3 + 1.2rem);
 }
 
 .hand-card {
@@ -608,11 +685,11 @@ watch(
 }
 
 .hand-card:active { cursor: grabbing; }
-.hand-card:hover { transform: translateY(-3px); }
-.hand-card.selected { border-color: var(--color-primary, #6366f1); transform: translateY(-3px); }
-.hand-card.owner-A { border-color: var(--owner-a, #3b82f6); }
-.hand-card.owner-B { border-color: var(--owner-b, #ef4444); }
-.hand-card.selected { box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3); }
+.hand-card:hover { transform: translateY(-2px); }
+.hand-card.selected { border-color: var(--color-brand-primary); transform: translateY(-2px); }
+.hand-card.owner-A { border-color: var(--owner-a); }
+.hand-card.owner-B { border-color: var(--owner-b); }
+.hand-card.selected { box-shadow: var(--shadow-focus); }
 
 /* The picked-up card is dimmed in place while its clone follows the cursor. */
 .hand-card.dragging { opacity: 0.35; transform: none; }
@@ -639,14 +716,14 @@ watch(
   width: 86px;
   height: 86px;
   border-radius: var(--radius-lg);
-  border: 2px solid var(--color-primary, #6366f1);
-  background: var(--bg-glass-medium);
+  border: 2px solid var(--color-brand-primary);
+  background: var(--color-bg-secondary);
   box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
   animation: lithos-pickup 0.16s ease-out;
 }
 
-.ghost-card.owner-A { border-color: var(--owner-a, #3b82f6); }
-.ghost-card.owner-B { border-color: var(--owner-b, #ef4444); }
+.ghost-card.owner-A { border-color: var(--owner-a); }
+.ghost-card.owner-B { border-color: var(--owner-b); }
 
 @keyframes lithos-pickup {
   0% { transform: scale(0.7) rotate(-6deg); opacity: 0.4; }
@@ -654,7 +731,20 @@ watch(
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cell.capturing { animation: none; box-shadow: 0 0 18px rgba(99, 102, 241, 0.6); }
+  .cell.capturing { animation: none; outline: 2px solid var(--color-brand-primary); }
   .ghost-card { animation: none; }
+}
+
+/* Kept in the accessibility tree but out of the layout. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 </style>

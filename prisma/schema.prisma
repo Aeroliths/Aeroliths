@@ -23,6 +23,10 @@ model User {
   deletionRequestedAt        DateTime?
   // Set once, the first time the player receives the starter pool.
   starterPoolGrantedAt       DateTime?
+  // Running total. Every increment is backed by a Match row.
+  xp                         Int       @default(0)
+  // Stored, never derived: a curve edit must not restate a player's history.
+  level                      Int       @default(1)
   deletionReminderSent       Boolean   @default(false)
   warning6MonthsSent         Boolean   @default(false)
   warning2MonthsSent         Boolean   @default(false)
@@ -36,6 +40,8 @@ model User {
   role           Role            @relation(fields: [roleId], references: [id])
   roleId         String
   collections    Collections[]
+  matches        Match[]
+  chests         UserChest[]
   deck           Deck?
   loginHistory   LoginHistory[]
   oauthAccounts  OAuthAccount[]
@@ -131,8 +137,10 @@ model Lithos {
   updatedAt  DateTime @updatedAt
 
   // Relations
-  collections Collections[]
-  deckEntries DeckEntry[]
+  collections  Collections[]
+  deckEntries  DeckEntry[]
+  levelRewards LevelReward[]
+  lootEntries  LootEntry[]
   element     Elements?   @relation(fields: [elementId], references: [id])
   elementId   String?
 
@@ -164,6 +172,95 @@ model Collections {
   // A user can only have one entry per Lithos
   @@unique([userId, lithosId])
   @@map("collections")
+}
+
+model Match {
+  id            String   @id @default(cuid())
+  // "bot" today; the online mode will add its own kind.
+  opponent      String
+  // Declared by the client and unverifiable by design: it only scales XP.
+  difficulty    String
+  boardSize     Int
+  // Seen from the submitting player: "win" | "loss" | "draw".
+  result        String
+  scoreSelf     Int
+  scoreOpponent Int
+  xpAwarded     Int
+  playedAt      DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, playedAt])
+  @@map("matches")
+}
+
+model ProgressionLevel {
+  id String @id @default(cuid())
+  // Level 1 exists with a threshold of 0, so a fresh account is level 1.
+  level      Int @unique
+  xpRequired Int
+
+  @@map("progression_levels")
+}
+
+model LevelReward {
+  id String @id @default(cuid())
+  // Level this tier pays out at. Not a relation: the curve can be replaced
+  // wholesale without cascading away the rewards attached to it.
+  level Int @unique
+  // "lithos" today; the chest sub-lot adds its own kind.
+  kind     String @default("lithos")
+  quantity Int    @default(1)
+
+  lithosId String?
+  lithos   Lithos? @relation(fields: [lithosId], references: [id], onDelete: SetNull)
+
+  chestTypeId String?
+  chestType   ChestType? @relation(fields: [chestTypeId], references: [id], onDelete: Restrict)
+
+  @@map("level_rewards")
+}
+
+model ChestType {
+  id   String @id @default(cuid())
+  name String @unique
+
+  lootEntries  LootEntry[]
+  userChests   UserChest[]
+  levelRewards LevelReward[]
+
+  @@map("chest_types")
+}
+
+model LootEntry {
+  id String @id @default(cuid())
+  // Relative weight, not a percentage: adding a line must not force a rebalance
+  // of every other one.
+  weight Int @default(1)
+
+  chestTypeId String
+  chestType   ChestType @relation(fields: [chestTypeId], references: [id], onDelete: Cascade)
+  lithosId    String
+  lithos      Lithos    @relation(fields: [lithosId], references: [id], onDelete: Cascade)
+
+  @@unique([chestTypeId, lithosId])
+  @@map("loot_entries")
+}
+
+model UserChest {
+  id       String @id @default(cuid())
+  quantity Int    @default(0)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Restrict, not Cascade: deleting a type must never quietly take chests out
+  // of players' hands.
+  chestTypeId String
+  chestType   ChestType @relation(fields: [chestTypeId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, chestTypeId])
+  @@map("user_chests")
 }
 
 model Elements {
