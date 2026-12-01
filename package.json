@@ -16,6 +16,7 @@
     "prisma:reset": "prisma migrate reset",
     "prisma:seed": "tsx prisma/seed.ts",
     "media:backfill": "tsx prisma/backfill-media-assets.ts",
+    "typecheck": "nuxt typecheck",
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:run": "vitest run",
@@ -57,6 +58,7 @@
     "happy-dom": "^21.0.4",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.11",
+    "vue-tsc": "^3.3.10"
   }
 }
